@@ -1,0 +1,73 @@
+# Claude Development Guidelines
+
+## Project Structure Guidelines
+
+### Test Scripts Location
+- **All test scripts and temporary files should be created in the `./tmp` folder**
+- Keep the main project directory clean and organized
+- Use `./tmp` for:
+  - Test scripts
+  - Temporary data files
+  - Debug outputs
+  - Experimental code
+
+### Directory Structure
+```
+cli/
+├── config.json          # Main configuration - DO NOT clutter
+├── base/               # Core system components
+├── messaging/          # Message management system
+├── tmp/               # TEST SCRIPTS GO HERE
+│   └── (test files)
+├── logs/              # Log files (auto-created)
+└── (main app files)
+```
+
+## Development Rules
+
+1. **Test File Location**: When creating test scripts, always use:
+   ```python
+   # Create test files in tmp/
+   /home/mike/cli/tmp/test_something.py
+   ```
+
+2. **Keep Root Clean**: Do not create test or temporary files in `/home/mike/cli/`
+
+3. **Module Testing**: When testing modules, import from parent directory:
+   ```python
+   import sys
+   sys.path.append('..')
+   from base import Config
+   from messaging import ConversationManager
+   ```
+
+## Code Quality Standards
+
+### Linting and Type Checking
+- Run linting checks before finalizing code
+- Ensure proper type hints where applicable
+- Follow PEP 8 style guidelines
+
+### Testing Commands
+```bash
+# Run tests from project root
+python3 tmp/test_script.py
+
+# Keep main directory for production code only
+```
+
+## Configuration Notes
+
+The project now includes an `llm_server` configuration section for local LLM server integration:
+- Host: localhost
+- Port: 8080
+- Supports both chat completions and standard completions
+- Configurable model parameters (temperature, max_tokens, etc.)
+
+## Important Reminders
+
+- The `config.json` file has been updated with LLM server settings
+- Always check existing configuration before modifying
+- Use the Config class for all configuration access
+- Use the AppLogger for all logging needs
+- Message filters are loaded dynamically from `messaging/filters/`
