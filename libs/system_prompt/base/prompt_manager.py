@@ -77,7 +77,7 @@ class SystemPromptManager:
             SystemFormatter instance
         """
         if format_type not in self._formatter_cache:
-            from system_prompt.formatters import get_formatter
+            from ..formatters import get_formatter
             self._formatter_cache[format_type] = get_formatter(format_type, self.tools_manager)
         return self._formatter_cache[format_type]
 

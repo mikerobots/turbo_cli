@@ -5,7 +5,7 @@ Simple interactive LLM chat - no UI dependencies, just terminal I/O
 
 import sys
 import os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from libs.llm_stream import connect, Message, LLMConfig
 

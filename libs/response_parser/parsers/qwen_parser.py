@@ -7,15 +7,20 @@ Handles responses with <tool_call> XML-like tags
 import re
 import json
 from typing import Dict, Any, List, Optional
-from .base import ResponseParser
-from common_types import Response, ToolCall
+from ..base.parser import ResponseParser
+from libs.common_types import Response, ToolCall
 
 
 class QwenParser(ResponseParser):
     """
     Parser for Qwen format responses
 
-    Qwen uses XML-like tags: <tool_call>{"function": "name", "parameters": {...}}</tool_call>
+    Qwen uses XML format:
+    <tool_call>
+        <function=name>
+        <parameter=key>value</parameter>
+        </function>
+    </tool_call>
     """
 
     def get_format_type(self) -> str:
@@ -120,44 +125,64 @@ class QwenParser(ResponseParser):
         Parse tool call content into a ToolCall object
 
         Args:
-            content: The JSON content between tool_call tags
+            content: The XML content between tool_call tags
             raw: The raw tool call string including tags
 
         Returns:
             ToolCall object or None if parsing fails
         """
-        try:
-            # Parse the JSON content
-            tool_data = json.loads(content)
+        # Parse XML-style format
+        # Format: <function=name>\n<parameter=key>value</parameter>\n</function>
+        function_match = re.search(r'<function=(\w+)>', content)
+        if function_match:
+            function_name = function_match.group(1)
 
-            # Ensure it has the expected structure
-            if self.validate_tool_call(tool_data):
+            # Extract parameters
+            parameters = {}
+            # Find all parameter tags
+            param_pattern = r'<parameter=(\w+)>\s*(.*?)\s*</parameter>'
+            param_matches = re.findall(param_pattern, content, re.DOTALL)
+
+            for param_name, param_value in param_matches:
+                # Clean up the value
+                param_value = param_value.strip()
+                # Try to parse as JSON if it looks like a JSON structure
+                if param_value.startswith('{') or param_value.startswith('['):
+                    try:
+                        param_value = json.loads(param_value)
+                    except:
+                        pass
+                # Try to convert numbers
+                elif param_value.replace('.', '').replace('-', '').isdigit():
+                    try:
+                        if '.' in param_value:
+                            param_value = float(param_value)
+                        else:
+                            param_value = int(param_value)
+                    except:
+                        pass
+                # Convert boolean strings
+                elif param_value.lower() in ('true', 'false'):
+                    param_value = param_value.lower() == 'true'
+
+                parameters[param_name] = param_value
+
+            return ToolCall(
+                function=function_name,
+                parameters=parameters,
+                raw=raw
+            )
+
+        # Fallback: try legacy JSON format for backwards compatibility
+        try:
+            tool_data = json.loads(content)
+            if isinstance(tool_data, dict) and 'function' in tool_data:
                 return ToolCall(
                     function=tool_data['function'],
                     parameters=tool_data.get('parameters', {}),
                     raw=raw
                 )
-            else:
-                # Try to fix common issues
-                fixed = self._fix_tool_call(tool_data)
-                if fixed:
-                    return ToolCall(
-                        function=fixed['function'],
-                        parameters=fixed.get('parameters', {}),
-                        raw=raw
-                    )
-
         except json.JSONDecodeError:
-            # Try to handle malformed JSON
-            fixed = self._try_parse_malformed(content)
-            if fixed:
-                return ToolCall(
-                    function=fixed['function'],
-                    parameters=fixed.get('parameters', {}),
-                    raw=raw
-                )
-        except Exception:
-            # Skip malformed tool calls
             pass
 
         return None

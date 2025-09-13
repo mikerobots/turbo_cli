@@ -35,7 +35,7 @@
         "port": 8080,
         "endpoint": "/v1/chat/completions",
         "completion_endpoint": "/v1/completions",
-        "model": "default",
+        "model": "/home/mike/models/Qwen3-Coder-30B-A3B-Instruct-UD-Q4_K_XL.gguf",
         "temperature": 0.7,
         "max_tokens": 2048,
         "top_p": 0.95,

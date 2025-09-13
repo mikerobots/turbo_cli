@@ -1,5 +1,27 @@
 # Claude Development Guidelines
 
+## 🚨 CRITICAL: Virtual Environment Usage 🚨
+
+**THIS PROJECT USES A PYTHON VIRTUAL ENVIRONMENT (venv)**
+
+⚠️ **ALWAYS activate the virtual environment before running ANY Python commands:**
+```bash
+source venv/bin/activate
+```
+
+⚠️ **NEVER use system Python or pip. ALWAYS use:**
+- `python3` (after activating venv)
+- `pip` (after activating venv)
+- NOT `/usr/bin/python3` or `python3 -m pip`
+
+⚠️ **To install dependencies:**
+```bash
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+**The venv is already created and configured in `/home/mike/cli/venv/`**
+
 ## System Design Documentation
 
 📚 **For understanding the system architecture and design decisions, start with the [Master Design Document](./design/DESIGN.md)**
@@ -84,5 +106,6 @@ The project now includes an `llm_server` configuration section for local LLM ser
 - Use the Config class for all configuration access
 - Use the AppLogger for all logging needs
 - Message filters are loaded dynamically from `messaging/filters/`
+- **NEVER use mock mode servers or mock LLM responses unless explicitly approved by the user**
 
 SUPER IMPORTANT! After any major system changes update the main README.md file.

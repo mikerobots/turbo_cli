@@ -17,7 +17,7 @@ except ImportError:
     # SSE client not installed, streaming will be limited
     sseclient = None
 
-from common_types.llm_types import LLMEndpoint
+from libs.common_types.llm_types import LLMEndpoint
 from base import get_logger
 
 
@@ -192,7 +192,7 @@ class LLMClient:
 
                     # Extract token based on format
                     token = None
-                    if "choices" in data:
+                    if "choices" in data and len(data["choices"]) > 0:
                         # OpenAI format
                         delta = data["choices"][0].get("delta", {})
                         token = delta.get("content", "")
@@ -424,7 +424,7 @@ __all__ = [
     'stream',
     'test',
 
-    # Types (re-exported from common_types)
+    # Types (re-exported from libs.common_types)
     'LLMEndpoint',
     'ConnectionStatus',
     'LLMResponse',

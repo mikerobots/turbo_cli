@@ -5,7 +5,7 @@ Simple, clean API for checking and parsing LLM responses with tool calls.
 """
 
 from typing import List
-from common_types import Response, ToolCall
+from libs.common_types import Response, ToolCall
 from .parsers import get_parser
 
 

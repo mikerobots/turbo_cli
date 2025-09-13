@@ -7,7 +7,7 @@ import sys
 import os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from common_types import Response, ToolCall
+from libs.common_types import Response, ToolCall
 from libs.response_parser import (
     is_tool_response,
     parse_response,

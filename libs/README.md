@@ -238,6 +238,158 @@ ui.run()
 
 ---
 
+### 7. `config_manager` - Configuration Management
+**Purpose**: Typed configuration management with validation, watchers, and multiple format support.
+
+**Key Features**:
+- Typed accessors for safe value retrieval
+- Configuration validation with custom validators
+- Watch for configuration changes
+- Section-based configuration management
+- Export/import functionality
+- Default value support
+
+**Basic Usage**:
+```python
+from libs.config_manager import ConfigManager, load_config
+
+# Load configuration
+config = load_config()  # Auto-detects config.json
+
+# Typed access
+port = config.get_int("llm_server.port", default=8080)
+debug = config.get_bool("app.debug", default=False)
+
+# Get entire section
+llm_config = config.get_section("llm_server")
+
+# Update and save
+config.set("app.name", "My App")
+config.save()
+
+# Add validation
+config.add_validator("port", lambda x: 1 <= x <= 65535)
+
+# Watch for changes
+config.watch(lambda: print("Config changed!"))
+```
+
+**Main Components**:
+- `ConfigManager` - Main configuration manager class
+- `load_config()` - Load configuration from file
+- `create_config()` - Create new config with defaults
+- `ConfigValue` - Typed configuration value with metadata
+- Typed accessors: `get_str()`, `get_int()`, `get_bool()`, `get_list()`, `get_dict()`
+
+---
+
+### 8. `response_validator` - Tool Call Validation
+**Purpose**: Validates LLM response tool calls against available tools before execution.
+
+**Key Features**:
+- Validates tool existence and parameters
+- Type checking with auto-fix capability
+- Constraint validation (min/max, enum, etc.)
+- Multiple validation levels (strict, normal, lenient)
+- Detailed error reporting
+- Parameter fixing and default value injection
+
+**Basic Usage**:
+```python
+from libs.response_validator import ResponseValidator, validate_response
+from libs.common_types import Response, ToolCall
+from libs.tools import ToolsManager
+
+# Validate a response
+manager = ToolsManager()
+validator = ResponseValidator(manager)
+
+response = Response(
+    text="I'll calculate that",
+    tool_calls=[
+        ToolCall(function="calculate", parameters={"expression": "2+2"})
+    ]
+)
+
+result = validator.validate(response)
+if not result.is_valid:
+    print(result.get_error_summary())
+
+# Auto-fix issues
+fixed_response, fixes = fix_tool_calls(response, manager)
+```
+
+**Main Components**:
+- `ResponseValidator` - Main validation class
+- `ValidationLevel` - Strictness levels (STRICT, NORMAL, LENIENT)
+- `ValidationResult` - Detailed validation results
+- `validate_response()` - Convenience function
+- `fix_tool_calls()` - Auto-fix common issues
+
+---
+
+### 9. `logging_manager` - Typed Logging System
+**Purpose**: Centralized logging management with typed log files organized by keys.
+
+**Key Features**:
+- Type-based log organization (each key creates a separate log file)
+- Multiple log level support (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+- Log rotation based on file size
+- Custom formatter support
+- Batch operations (clear all, reset all)
+- Context manager support
+
+**Basic Usage**:
+```python
+from libs.logging_manager import create_logger, info, error, LogLevel
+
+# Create a typed logger
+logger = create_logger("database")
+logger = create_logger("api", level=LogLevel.DEBUG)
+
+# Log messages to specific log files
+info("database", "Connection established", host="localhost", port=5432)
+error("api", "Request failed", status_code=404, endpoint="/users")
+
+# The above creates:
+# - logs/database.log
+# - logs/api.log
+```
+
+**Advanced Features**:
+```python
+from libs.logging_manager import (
+    init, rotate_log, clear_all_logs, reset_all, create_custom_formatter
+)
+
+# Initialize with custom settings
+init(logs_dir="logs", default_level=LogLevel.DEBUG)
+
+# Custom formatting
+formatter = create_custom_formatter(
+    fmt='[%(levelname)s] %(asctime)s | %(message)s',
+    datefmt='%H:%M:%S'
+)
+create_logger("custom", formatter=formatter)
+
+# Log rotation
+rotate_log("api", max_size_mb=10)
+
+# Batch operations
+clear_all_logs()  # Clear all log files
+reset_all()       # Reset entire logging system
+```
+
+**Main Components**:
+- `LoggingManager` - Core manager class
+- `create_logger()` - Create typed logger
+- `log/debug/info/warning/error/critical()` - Log at different levels
+- `rotate_log()` - Rotate large log files
+- `clear_all_logs()` - Clear all logs
+- `reset_all()` - Reset logging system
+
+---
+
 ## Integration Example
 
 Here's how these libraries work together:
@@ -333,6 +485,7 @@ Each library has test scripts in the `tmp/` directory:
 - `test_new_tools.py` - Test tool system
 - `test_response_parser.py` - Test response parsing
 - `test_system_prompt.py` - Test prompt compilation
+- `test_logging_manager.py` - Test logging manager
 - And more...
 
 ## Dependencies

@@ -4,7 +4,7 @@ Base Response Parser class for different LLM formats
 
 from abc import ABC, abstractmethod
 from typing import Dict, Any, Optional, List
-from common_types import Response, ToolCall
+from libs.common_types import Response, ToolCall
 
 
 class ResponseParser(ABC):

@@ -20,8 +20,8 @@ from .api import (
     StatusCallback
 )
 
-# Import LLMEndpoint from common_types
-from common_types.llm_types import LLMEndpoint
+# Import LLMEndpoint from libs.common_types
+from libs.common_types.llm_types import LLMEndpoint
 
 # For backward compatibility with existing code
 from .base.llm_client import (

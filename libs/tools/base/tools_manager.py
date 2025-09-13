@@ -59,11 +59,15 @@ class ToolsManager:
                 continue  # Skip __init__.py and similar files
                 
             try:
-                # Load the module
+                # Load the module with proper package context
                 module_name = py_file.stem
-                spec = importlib.util.spec_from_file_location(module_name, py_file)
+                # Use full package name for proper relative imports
+                full_module_name = f"libs.tools.definitions.{module_name}"
+                spec = importlib.util.spec_from_file_location(full_module_name, py_file)
                 if spec and spec.loader:
                     module = importlib.util.module_from_spec(spec)
+                    # Set the package attribute to enable relative imports
+                    module.__package__ = "libs.tools.definitions"
                     spec.loader.exec_module(module)
                     
                     # Look for a 'tool' attribute or Tool subclass
