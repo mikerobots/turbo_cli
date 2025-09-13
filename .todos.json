@@ -1,0 +1,14 @@
+{
+  "todos": [
+    {
+      "content": "Test todo",
+      "status": "pending",
+      "id": "test1"
+    }
+  ],
+  "updated_at": "2025-09-13T13:39:39.942196",
+  "total": 1,
+  "pending": 1,
+  "in_progress": 0,
+  "completed": 0
+}

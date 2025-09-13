@@ -7,7 +7,10 @@ with support for Server-Sent Events (SSE) streaming.
 
 import json
 import requests
-import sseclient
+try:
+    import sseclient
+except ImportError:
+    sseclient = None
 from typing import Optional, Dict, Any, Generator, Callable, List
 from dataclasses import dataclass, field
 from enum import Enum

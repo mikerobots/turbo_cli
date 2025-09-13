@@ -9,8 +9,9 @@ for real-time chat with a llama.cpp server.
 import time
 import threading
 from typing import Optional, Dict, Any, List
-from ui import UIController, UIConfig, UIEventHandler, MessageType, StatusType
-from base import LLMClient, LLMConfig, Message, Config, get_logger, LogCategory
+from libs.ui import UIController, UIConfig, UIEventHandler, MessageType, StatusType
+from base import Config, get_logger, LogCategory
+from libs.llm_stream import connect_with_config, Message
 
 
 class LLMChatApplication(UIEventHandler):
@@ -41,7 +42,7 @@ class LLMChatApplication(UIEventHandler):
         self.ui = UIController(ui_config, self)
         
         # Initialize LLM client
-        self.llm_client = LLMClient()
+        self.llm_client = connect_with_config()
         
         # Conversation history
         self.conversation_history: List[Message] = []

@@ -7,7 +7,7 @@ import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from base.llm_client import LLMClient, LLMConfig, Message
+from libs.llm_stream import connect, Message, LLMConfig
 
 
 def main():
@@ -17,7 +17,7 @@ def main():
     print("=" * 50)
     
     # Create client
-    config = LLMConfig(
+    client = connect(
         host="localhost",
         port=8080,
         endpoint="/v1/chat/completions",
@@ -25,8 +25,6 @@ def main():
         max_tokens=2048,
         temperature=0.7
     )
-    
-    client = LLMClient(config)
     
     # Test connection
     print("Connecting to server...")
@@ -36,7 +34,7 @@ def main():
         return
     
     print("✅ Connected to LLM server")
-    print(f"   Server: {config.host}:{config.port}")
+    print(f"   Server: localhost:8080")
     print("\nType 'quit' or 'exit' to end the conversation")
     print("Type 'clear' to clear conversation history")
     print("-" * 50)

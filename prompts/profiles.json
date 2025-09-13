@@ -1,0 +1,17 @@
+{
+  "data_analyst": {
+    "mode": "custom",
+    "system_prompt_file": null,
+    "tool_tags": [
+      "base",
+      "file",
+      "developer"
+    ],
+    "temperature": 0.3,
+    "max_tokens": 3000,
+    "top_p": 0.95,
+    "include_tools": true,
+    "tool_format": "openai",
+    "custom_settings": {}
+  }
+}

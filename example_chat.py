@@ -8,7 +8,7 @@ This demonstrates how to use the modular UI system with the clean API.
 import time
 import threading
 from typing import Optional, Dict, Any, List
-from ui import UIController, UIConfig, UIEventHandler, MessageType, StatusType
+from libs.ui import UIController, UIConfig, UIEventHandler, MessageType, StatusType
 
 
 class MockAI:

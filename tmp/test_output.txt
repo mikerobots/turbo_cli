@@ -1,0 +1,3 @@
+Test content from new tool system
+Line 2
+Line 3

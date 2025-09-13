@@ -1,5 +1,18 @@
 # Claude Development Guidelines
 
+## System Design Documentation
+
+📚 **For understanding the system architecture and design decisions, start with the [Master Design Document](./design/DESIGN.md)**
+
+The design documentation provides:
+- Comprehensive overview of all subsystems
+- Architecture principles and patterns
+- Data flow diagrams
+- Design decisions and rationale
+- Future roadmap and considerations
+
+This is the best starting point for understanding how the system works and why it was built this way.
+
 ## Project Structure Guidelines
 
 ### Test Scripts Location
@@ -71,3 +84,5 @@ The project now includes an `llm_server` configuration section for local LLM ser
 - Use the Config class for all configuration access
 - Use the AppLogger for all logging needs
 - Message filters are loaded dynamically from `messaging/filters/`
+
+SUPER IMPORTANT! After any major system changes update the main README.md file.
