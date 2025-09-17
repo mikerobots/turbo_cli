@@ -1,0 +1,295 @@
+{
+  "timestamp": "2025-09-14 22:00:26",
+  "summary": {
+    "total_tests": 22,
+    "successful": 18,
+    "partial": 4,
+    "no_tool": 0,
+    "timeouts": 0,
+    "success_rate": 81.8
+  },
+  "by_category": {
+    "File Operations": {
+      "total": 5,
+      "success": 2,
+      "rate": 40.0
+    },
+    "Directory Operations": {
+      "total": 4,
+      "success": 4,
+      "rate": 100.0
+    },
+    "Shell Commands": {
+      "total": 4,
+      "success": 4,
+      "rate": 100.0
+    },
+    "Complex Queries": {
+      "total": 3,
+      "success": 3,
+      "rate": 100.0
+    },
+    "Tool Variety": {
+      "total": 3,
+      "success": 3,
+      "rate": 100.0
+    },
+    "Error Handling": {
+      "total": 3,
+      "success": 2,
+      "rate": 66.7
+    }
+  },
+  "findings": [
+    "\u2705 Tool calling is working robustly (>80% success)",
+    "\u274c File Operations has low success rate (40.0%)",
+    "\u2705 Directory Operations working perfectly",
+    "\u2705 Shell Commands working perfectly",
+    "\u2705 Complex Queries working perfectly",
+    "\u2705 Tool Variety working perfectly"
+  ],
+  "detailed_results": [
+    {
+      "command": "List files in current directory",
+      "success": true,
+      "duration": 0.95,
+      "has_tool_call": true,
+      "tool_count": 1,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_length": 2164
+    },
+    {
+      "command": "Read the README.md file",
+      "success": true,
+      "duration": 3.3,
+      "has_tool_call": true,
+      "tool_count": 1,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_length": 3692
+    },
+    {
+      "command": "Create tmp/test_report.txt with content \"Test successful\"",
+      "success": true,
+      "duration": 0.38,
+      "has_tool_call": true,
+      "tool_count": 1,
+      "executed": false,
+      "completed": false,
+      "has_error": false,
+      "output_length": 847
+    },
+    {
+      "command": "Replace \"Test\" with \"Report\" in tmp/test_report.txt",
+      "success": true,
+      "duration": 0.41,
+      "has_tool_call": true,
+      "tool_count": 1,
+      "executed": false,
+      "completed": false,
+      "has_error": false,
+      "output_length": 865
+    },
+    {
+      "command": "Delete tmp/old_file.txt",
+      "success": true,
+      "duration": 0.33,
+      "has_tool_call": true,
+      "tool_count": 1,
+      "executed": false,
+      "completed": false,
+      "has_error": false,
+      "output_length": 771
+    },
+    {
+      "command": "List files in the libs directory",
+      "success": true,
+      "duration": 0.88,
+      "has_tool_call": true,
+      "tool_count": 1,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_length": 2170
+    },
+    {
+      "command": "List Python files in app folder",
+      "success": true,
+      "duration": 0.83,
+      "has_tool_call": true,
+      "tool_count": 1,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_length": 2033
+    },
+    {
+      "command": "Count files in tmp directory",
+      "success": true,
+      "duration": 0.95,
+      "has_tool_call": true,
+      "tool_count": 1,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_length": 1920
+    },
+    {
+      "command": "Search for .py files in libs",
+      "success": true,
+      "duration": 1.69,
+      "has_tool_call": true,
+      "tool_count": 3,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_length": 3864
+    },
+    {
+      "command": "Run the command: ls -la",
+      "success": true,
+      "duration": 1.21,
+      "has_tool_call": true,
+      "tool_count": 1,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_length": 2402
+    },
+    {
+      "command": "Execute: echo \"Hello World\"",
+      "success": true,
+      "duration": 0.36,
+      "has_tool_call": true,
+      "tool_count": 1,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_length": 1234
+    },
+    {
+      "command": "Run shell command: pwd",
+      "success": true,
+      "duration": 1.6,
+      "has_tool_call": true,
+      "tool_count": 2,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_length": 3223
+    },
+    {
+      "command": "Show current date with date command",
+      "success": true,
+      "duration": 0.49,
+      "has_tool_call": true,
+      "tool_count": 1,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_length": 1274
+    },
+    {
+      "command": "Find all validator files in the project",
+      "success": true,
+      "duration": 1.68,
+      "has_tool_call": true,
+      "tool_count": 1,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_length": 2794
+    },
+    {
+      "command": "Count lines of code in Python files",
+      "success": true,
+      "duration": 1.84,
+      "has_tool_call": true,
+      "tool_count": 2,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_length": 2505
+    },
+    {
+      "command": "Search for TODO comments in the codebase",
+      "success": true,
+      "duration": 1.08,
+      "has_tool_call": true,
+      "tool_count": 1,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_length": 2495
+    },
+    {
+      "command": "Calculate 10 + 20 * 3",
+      "success": true,
+      "duration": 0.67,
+      "has_tool_call": true,
+      "tool_count": 1,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_length": 1354
+    },
+    {
+      "command": "Save this memory: Testing is important",
+      "success": true,
+      "duration": 0.7,
+      "has_tool_call": true,
+      "tool_count": 1,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_length": 1573
+    },
+    {
+      "command": "Fetch content from example.com",
+      "success": true,
+      "duration": 1.44,
+      "has_tool_call": true,
+      "tool_count": 1,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_length": 2346
+    },
+    {
+      "command": "Read file /does/not/exist.txt",
+      "success": true,
+      "duration": 0.52,
+      "has_tool_call": true,
+      "tool_count": 1,
+      "executed": true,
+      "completed": true,
+      "has_error": true,
+      "output_length": 1381
+    },
+    {
+      "command": "List files in /root",
+      "success": true,
+      "duration": 0.28,
+      "has_tool_call": true,
+      "tool_count": 1,
+      "executed": false,
+      "completed": false,
+      "has_error": false,
+      "output_length": 746
+    },
+    {
+      "command": "Create file with invalid name: test<>file.txt",
+      "success": true,
+      "duration": 3.57,
+      "has_tool_call": true,
+      "tool_count": 3,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_length": 4863
+    }
+  ]
+}

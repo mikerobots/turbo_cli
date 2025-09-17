@@ -65,7 +65,9 @@ class TextBuffer:
         
     def scroll_to_bottom(self):
         """Scroll to bottom of buffer"""
-        self.scroll_offset = max(0, len(self.lines) - 1)
+        # Don't set offset to last line index, keep it at 0 for auto-scroll
+        # The display logic should show the most recent lines
+        self.scroll_offset = 0
         
     def clear(self):
         """Clear the buffer"""

@@ -11,33 +11,43 @@ from typing import Dict, List, Any, Optional, Type
 from base import get_logger
 from .base_tool import Tool
 from .formatters import FormatterFactory, ToolFormatter
+from .tool_validator import ToolValidator, ValidatorChain, ShellCommandValidator, FileOperationValidator
 
 
 class ToolsManager:
     """Manages tool definitions and translates them to various formats."""
     
-    def __init__(self, definitions_dir: Optional[str] = None, format_type: str = 'qwen'):
+    def __init__(self, root_dir: str, definitions_dir: Optional[str] = None, format_type: str = 'qwen'):
         """
         Initialize the ToolsManager.
-        
+
         Args:
+            root_dir: Root directory for path validation in validators (required).
+                     This should be the CLI working directory to ensure all file operations
+                     are restricted to the appropriate scope.
             definitions_dir: Path to the directory containing tool Python files.
                            Defaults to 'tools/definitions' relative to the module.
             format_type: Default format type for tool formatting ('qwen', 'openai', 'anthropic', 'llama').
         """
         self.logger = get_logger()
-        
+
         if definitions_dir is None:
             # Default to tools/definitions directory
             module_dir = Path(__file__).parent.parent  # Go up one level since we're now in base/
             self.definitions_dir = module_dir / "definitions"
         else:
             self.definitions_dir = Path(definitions_dir)
-        
+
         self.tools: Dict[str, Tool] = {}
         self.format_type = format_type
         self.formatter = FormatterFactory.get_formatter(format_type)
+        self.root_dir = Path(root_dir)
+
+        # Tool validators - maps tool name to validator or validator chain
+        self.tool_validators: Dict[str, ToolValidator] = {}
+
         self.load_tools()
+        self._setup_default_validators()
     
     def load_tools(self) -> None:
         """Load all tool definitions from Python files in the definitions directory."""
@@ -179,6 +189,111 @@ class ToolsManager:
         tools = self.get_all_tools(tags)
         return [tool.to_dict() for tool in tools.values()]
     
+    def _setup_default_validators(self):
+        """Set up default validators for potentially dangerous tools."""
+        # Add validator for shell command tool
+        if 'run_shell_command' in self.tools:
+            self.add_validator('run_shell_command', ShellCommandValidator(self.root_dir))
+
+        # Add validator for file operations
+        file_tools = ['write_file', 'replace', 'delete_file', 'list_directory', 'read_file', 'glob']
+        for tool_name in file_tools:
+            if tool_name in self.tools:
+                self.add_validator(tool_name, FileOperationValidator(self.root_dir))
+
+        self.logger.log_system_event(f"Set up validators for {len(self.tool_validators)} tools")
+
+    def add_validator(self, tool_name: str, validator: ToolValidator) -> bool:
+        """
+        Add a validator for a specific tool.
+
+        Args:
+            tool_name: Name of the tool to add validator for
+            validator: The validator instance
+
+        Returns:
+            True if successful, False if tool doesn't exist
+        """
+        if tool_name not in self.tools:
+            self.logger.log_error(f"Cannot add validator: tool '{tool_name}' not found")
+            return False
+
+        # If there's already a validator, create a chain
+        if tool_name in self.tool_validators:
+            existing = self.tool_validators[tool_name]
+            if isinstance(existing, ValidatorChain):
+                existing.add_validator(validator)
+            else:
+                # Create a chain with both validators
+                self.tool_validators[tool_name] = ValidatorChain([existing, validator])
+        else:
+            self.tool_validators[tool_name] = validator
+
+        self.logger.log_system_event(f"Added validator for tool '{tool_name}'")
+        return True
+
+    def remove_validator(self, tool_name: str, validator_class: Optional[type] = None) -> bool:
+        """
+        Remove validator(s) from a tool.
+
+        Args:
+            tool_name: Name of the tool
+            validator_class: If specified, only remove validators of this class.
+                           If None, remove all validators for the tool.
+
+        Returns:
+            True if validators were removed, False otherwise
+        """
+        if tool_name not in self.tool_validators:
+            return False
+
+        if validator_class is None:
+            # Remove all validators
+            del self.tool_validators[tool_name]
+            self.logger.log_system_event(f"Removed all validators for tool '{tool_name}'")
+            return True
+
+        # Remove specific validator class
+        validator = self.tool_validators[tool_name]
+        if isinstance(validator, ValidatorChain):
+            validator.remove_validator(validator_class)
+            # If chain is empty, remove it
+            if not validator.validators:
+                del self.tool_validators[tool_name]
+        elif isinstance(validator, validator_class):
+            del self.tool_validators[tool_name]
+
+        return True
+
+    def validate_tool_parameters(self, tool_name: str, parameters: Dict[str, Any]) -> tuple[bool, Optional[str]]:
+        """
+        Validate tool parameters using both structural validation and custom validators.
+
+        Args:
+            tool_name: Name of the tool
+            parameters: Parameters to validate
+
+        Returns:
+            Tuple of (is_valid, error_message)
+        """
+        # First do structural validation
+        tool = self.get_tool(tool_name)
+        if not tool:
+            return False, f"Tool '{tool_name}' not found"
+
+        is_valid, error_msg = tool.validate_params(parameters)
+        if not is_valid:
+            return False, error_msg
+
+        # Then run custom validators if present
+        if tool_name in self.tool_validators:
+            validator = self.tool_validators[tool_name]
+            is_valid, error_msg = validator.validate(parameters)
+            if not is_valid:
+                return False, error_msg
+
+        return True, None
+
     async def execute_tool(self, tool_name: str, parameters: Dict[str, Any]) -> Any:
         """
         Execute a tool with the given parameters.
@@ -197,10 +312,10 @@ class ToolsManager:
         if not tool:
             raise ValueError(f"Tool '{tool_name}' not found")
         
-        # Validate parameters
-        is_valid, error_msg = tool.validate_params(parameters)
+        # Validate parameters (includes both structural and custom validation)
+        is_valid, error_msg = self.validate_tool_parameters(tool_name, parameters)
         if not is_valid:
-            raise ValueError(f"Parameter validation failed: {error_msg}")
+            raise ValueError(f"Validation failed: {error_msg}")
         
         # Execute the tool
         result = await tool.execute(**parameters)

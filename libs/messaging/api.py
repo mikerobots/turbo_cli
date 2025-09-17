@@ -8,6 +8,7 @@ and message filtering capabilities.
 from typing import List, Dict, Any, Optional, Union
 from .base.conversation_manager import ConversationManager as _ConversationManager
 from .base.message_filter import MessageFilter as _MessageFilter, FilterManager as _FilterManager
+from .formatters.chatml_formatter import ChatMLFormatter
 
 
 # Re-export main classes
@@ -114,6 +115,27 @@ def format_messages_for_llm(conversation: ConversationManager,
 
     messages.extend(conv_messages)
     return messages
+
+
+def format_messages_as_chatml(messages: List[Dict[str, Any]]) -> str:
+    """
+    Format messages as ChatML string for Qwen models
+
+    Args:
+        messages: List of message dictionaries with 'role' and 'content'
+
+    Returns:
+        Formatted ChatML string ready to send to LLM
+
+    Example:
+        >>> messages = [
+        ...     {"role": "system", "content": "You are helpful."},
+        ...     {"role": "user", "content": "Hello"}
+        ... ]
+        >>> prompt = format_messages_as_chatml(messages)
+        >>> # Send prompt string to LLM...
+    """
+    return ChatMLFormatter.format_messages(messages)
 
 
 def create_message(role: str, content: str, **metadata) -> Dict[str, Any]:

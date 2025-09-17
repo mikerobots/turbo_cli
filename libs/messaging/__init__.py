@@ -9,6 +9,7 @@ from .api import (
     ConversationManager,
     MessageFilter,
     FilterManager,
+    ChatMLFormatter,
 
     # Factory functions
     create_conversation,
@@ -17,6 +18,7 @@ from .api import (
     # Utility functions
     apply_filters,
     format_messages_for_llm,
+    format_messages_as_chatml,
     create_message,
     validate_message,
     get_message_stats
@@ -27,6 +29,7 @@ __all__ = [
     'ConversationManager',
     'MessageFilter',
     'FilterManager',
+    'ChatMLFormatter',
 
     # Factory functions
     'create_conversation',
@@ -35,6 +38,7 @@ __all__ = [
     # Utility functions
     'apply_filters',
     'format_messages_for_llm',
+    'format_messages_as_chatml',
     'create_message',
     'validate_message',
     'get_message_stats'

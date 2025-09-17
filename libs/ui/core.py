@@ -122,11 +122,21 @@ class TerminalUI:
         self.stdscr.attron(curses.color_pair(Colors.HEADER))
         self.stdscr.addstr(0, 0, "─" * width)
         self.stdscr.attroff(curses.color_pair(Colors.HEADER))
-        
-        # Draw text content
+
+        # Draw text content - show most recent lines if scroll_offset is 0
+        display_height = height - 1
+        total_lines = len(self.text_buffer.lines)
+
+        if self.text_buffer.scroll_offset == 0 and total_lines > display_height:
+            # Auto-scroll: show the last lines
+            start_idx = total_lines - display_height
+        else:
+            # Manual scroll: use scroll_offset
+            start_idx = self.text_buffer.scroll_offset
+
         visible_lines = self.text_buffer.get_visible_lines(
-            self.text_buffer.scroll_offset, 
-            height - 1
+            start_idx,
+            display_height
         )
         
         for i, (text, color) in enumerate(visible_lines):

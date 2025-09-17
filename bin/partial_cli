@@ -1,0 +1,26 @@
+#!/home/mike/cli/venv/bin/python3
+"""
+Partial CLI wrapper - Debug version without curses UI.
+"""
+
+import sys
+from pathlib import Path
+
+# Resolve the real path (follows symlinks) to find the actual script location
+real_path = Path(__file__).resolve()
+# Add the CLI project root to path
+cli_root = real_path.parent.parent
+sys.path.insert(0, str(cli_root))
+
+from app.partial_full_cli import main
+import asyncio
+
+if __name__ == "__main__":
+    try:
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        print("\n\nGoodbye!")
+        sys.exit(0)
+    except Exception as e:
+        print(f"Error: {e}", file=sys.stderr)
+        sys.exit(1)

@@ -107,7 +107,8 @@ class SystemPromptManager:
         # Add tools if requested
         if config.include_tools and self.tools_manager:
             formatter = self.get_formatter(config.tool_format)
-            tools_section = formatter.format_tools(config.tool_tags)
+            # Use format_tools_section to include BOTH instructions and tools
+            tools_section = formatter.format_tools_section(config.tool_tags)
             if tools_section:
                 parts.append(tools_section)
 

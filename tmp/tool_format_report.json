@@ -1,0 +1,73 @@
+{
+  "timestamp": "2025-09-14T15:39:58.752645",
+  "config": {
+    "host": "localhost",
+    "port": 8080,
+    "temperature": 0.3
+  },
+  "results": {
+    "json_test": {
+      "json": 20,
+      "xml": 0,
+      "none": 0,
+      "unknown": 0
+    },
+    "xml_test": {
+      "json": 0,
+      "xml": 20,
+      "none": 0,
+      "unknown": 0
+    },
+    "both_test": {
+      "json": 15,
+      "xml": 5,
+      "none": 0,
+      "unknown": 0
+    }
+  },
+  "stats": {
+    "json_format": {
+      "success": 0,
+      "failed": 0,
+      "examples": [
+        {
+          "response": "<tool_call>\n{\"function\": \"run_shell_command\", \"parameters\": {\"command\": \"ls\"}}\n</tool_call>",
+          "tool_call": "{\"function\": \"run_shell_command\", \"parameters\": {\"command\": \"ls\"}}"
+        },
+        {
+          "response": "<tool_call>\n{\"function\": \"run_shell_command\", \"parameters\": {\"command\": \"ls\"}}\n</tool_call>",
+          "tool_call": "{\"function\": \"run_shell_command\", \"parameters\": {\"command\": \"ls\"}}"
+        },
+        {
+          "response": "<tool_call>\n{\"function\": \"run_shell_command\", \"parameters\": {\"command\": \"ls\"}}\n</tool_call>",
+          "tool_call": "{\"function\": \"run_shell_command\", \"parameters\": {\"command\": \"ls\"}}"
+        }
+      ]
+    },
+    "xml_format": {
+      "success": 0,
+      "failed": 0,
+      "examples": [
+        {
+          "response": "<function=run_shell_command>\n<parameter=command>ls</parameter>\n</function>\n</tool_call>",
+          "tool_call": "<function=run_shell_command>\n<parameter=command>ls</parameter>\n</function>"
+        },
+        {
+          "response": "<function=run_shell_command>\n<parameter=command>ls</parameter>\n</function>\n</tool_call>",
+          "tool_call": "<function=run_shell_command>\n<parameter=command>ls</parameter>\n</function>"
+        },
+        {
+          "response": "<function=run_shell_command>\n<parameter=command>ls</parameter>\n</function>\n</tool_call>",
+          "tool_call": "<function=run_shell_command>\n<parameter=command>ls</parameter>\n</function>"
+        }
+      ]
+    },
+    "both_formats": {
+      "success": 0,
+      "failed": 0,
+      "examples": []
+    },
+    "no_tool_call": 0,
+    "errors": []
+  }
+}

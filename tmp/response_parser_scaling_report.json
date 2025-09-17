@@ -1,0 +1,399 @@
+{
+  "timestamp": "2025-09-14T16:13:26.429588",
+  "results": {
+    "parser_direct": {
+      "passed": 9,
+      "failed": 3,
+      "details": [
+        {
+          "test": "Perfect JSON format",
+          "success": true,
+          "parse_time_ms": 0.1442432403564453,
+          "tools_found": 1,
+          "has_text": true,
+          "issues": []
+        },
+        {
+          "test": "Missing opening tag",
+          "success": false,
+          "parse_time_ms": 0.0095367431640625,
+          "tools_found": 0,
+          "has_text": true,
+          "issues": [
+            "Expected 1 tools, got 0"
+          ]
+        },
+        {
+          "test": "XML format complete",
+          "success": true,
+          "parse_time_ms": 0.04792213439941406,
+          "tools_found": 1,
+          "has_text": true,
+          "issues": []
+        },
+        {
+          "test": "XML missing opening tag",
+          "success": false,
+          "parse_time_ms": 0.00667572021484375,
+          "tools_found": 0,
+          "has_text": true,
+          "issues": [
+            "Expected 1 tools, got 0"
+          ]
+        },
+        {
+          "test": "Multiple sequential tools",
+          "success": true,
+          "parse_time_ms": 0.0171661376953125,
+          "tools_found": 2,
+          "has_text": true,
+          "issues": []
+        },
+        {
+          "test": "Single quoted JSON",
+          "success": false,
+          "parse_time_ms": 0.09465217590332031,
+          "tools_found": 0,
+          "has_text": false,
+          "issues": [
+            "Expected 1 tools, got 0"
+          ]
+        },
+        {
+          "test": "Incomplete JSON",
+          "success": true,
+          "parse_time_ms": 0.008344650268554688,
+          "tools_found": 0,
+          "has_text": true,
+          "issues": []
+        },
+        {
+          "test": "Complex parameters",
+          "success": true,
+          "parse_time_ms": 0.012636184692382812,
+          "tools_found": 1,
+          "has_text": false,
+          "issues": []
+        },
+        {
+          "test": "Tool with reasoning",
+          "success": true,
+          "parse_time_ms": 0.011682510375976562,
+          "tools_found": 1,
+          "has_text": true,
+          "issues": []
+        },
+        {
+          "test": "XML with complex content",
+          "success": true,
+          "parse_time_ms": 0.01239776611328125,
+          "tools_found": 1,
+          "has_text": false,
+          "issues": []
+        },
+        {
+          "test": "No tool call",
+          "success": true,
+          "parse_time_ms": 0.00286102294921875,
+          "tools_found": 0,
+          "has_text": true,
+          "issues": []
+        },
+        {
+          "test": "Escaped JSON parameters",
+          "success": true,
+          "parse_time_ms": 0.008821487426757812,
+          "tools_found": 1,
+          "has_text": false,
+          "issues": []
+        }
+      ]
+    },
+    "llm_generated": {
+      "prompts_tested": 6,
+      "successful_parses": 6,
+      "tool_calls_found": 5,
+      "details": [
+        {
+          "prompt": "List the files in the current directory",
+          "has_tools": true,
+          "tool_count": 1,
+          "response_length": 116
+        },
+        {
+          "prompt": "Read the contents of README.md",
+          "has_tools": true,
+          "tool_count": 1,
+          "response_length": 173
+        },
+        {
+          "prompt": "Search for files with .py extension",
+          "has_tools": true,
+          "tool_count": 1,
+          "response_length": 186
+        },
+        {
+          "prompt": "Create a new file called test.txt with content 'Hello World'",
+          "has_tools": true,
+          "tool_count": 1,
+          "response_length": 294
+        },
+        {
+          "prompt": "What's 2+2? (answer without tools)",
+          "has_tools": false,
+          "tool_count": 0,
+          "response_length": 10
+        },
+        {
+          "prompt": "Run the ls -la command",
+          "has_tools": true,
+          "tool_count": 1,
+          "response_length": 95
+        }
+      ]
+    },
+    "edge_cases": {
+      "handled_gracefully": 13,
+      "caused_errors": 0,
+      "details": [
+        {
+          "case": "Empty string",
+          "handled": true,
+          "tools_found": 0
+        },
+        {
+          "case": "None type",
+          "handled": true,
+          "tools_found": 0
+        },
+        {
+          "case": "Just whitespace",
+          "handled": true,
+          "tools_found": 0
+        },
+        {
+          "case": "Unclosed tool_call",
+          "handled": true,
+          "tools_found": 0
+        },
+        {
+          "case": "Wrong closing tag",
+          "handled": true,
+          "tools_found": 1
+        },
+        {
+          "case": "Nested tool_calls",
+          "handled": true,
+          "tools_found": 0
+        },
+        {
+          "case": "Invalid JSON syntax",
+          "handled": true,
+          "tools_found": 0
+        },
+        {
+          "case": "Trailing comma",
+          "handled": true,
+          "tools_found": 1
+        },
+        {
+          "case": "Missing quotes",
+          "handled": true,
+          "tools_found": 1
+        },
+        {
+          "case": "Unicode in params",
+          "handled": true,
+          "tools_found": 1
+        },
+        {
+          "case": "Newlines in JSON",
+          "handled": true,
+          "tools_found": 1
+        },
+        {
+          "case": "JSON then XML",
+          "handled": true,
+          "tools_found": 2
+        },
+        {
+          "case": "Long function name",
+          "handled": true,
+          "tools_found": 1
+        }
+      ]
+    },
+    "performance": {
+      "response_sizes": [
+        100,
+        500,
+        1000,
+        5000,
+        10000,
+        50000
+      ],
+      "timings": [
+        {
+          "size": 100,
+          "parse_time_ms": 0.006198883056640625,
+          "chars_per_second": 16131938.461538462,
+          "found_tools": 1
+        },
+        {
+          "size": 500,
+          "parse_time_ms": 0.0073909759521484375,
+          "chars_per_second": 67650064.51612903,
+          "found_tools": 1
+        },
+        {
+          "size": 1000,
+          "parse_time_ms": 0.009059906005859375,
+          "chars_per_second": 110376421.05263157,
+          "found_tools": 1
+        },
+        {
+          "size": 5000,
+          "parse_time_ms": 0.024557113647460938,
+          "chars_per_second": 203606990.29126215,
+          "found_tools": 1
+        },
+        {
+          "size": 10000,
+          "parse_time_ms": 0.04410743713378906,
+          "chars_per_second": 226719135.13513514,
+          "found_tools": 1
+        },
+        {
+          "size": 50000,
+          "parse_time_ms": 0.2791881561279297,
+          "chars_per_second": 179090691.71648163,
+          "found_tools": 1
+        }
+      ]
+    },
+    "streaming": {
+      "cutoff_results": [
+        {
+          "position": 10,
+          "length": 10,
+          "has_tool_calls": false,
+          "is_complete": false,
+          "ends_with": "I'll help "
+        },
+        {
+          "position": 20,
+          "length": 20,
+          "has_tool_calls": false,
+          "is_complete": false,
+          "ends_with": "I'll help you with t"
+        },
+        {
+          "position": 30,
+          "length": 30,
+          "has_tool_calls": false,
+          "is_complete": false,
+          "ends_with": "you with that. Let m"
+        },
+        {
+          "position": 40,
+          "length": 40,
+          "has_tool_calls": false,
+          "is_complete": false,
+          "ends_with": "hat. Let me first ch"
+        },
+        {
+          "position": 50,
+          "length": 50,
+          "has_tool_calls": false,
+          "is_complete": false,
+          "ends_with": "e first check what f"
+        },
+        {
+          "position": 60,
+          "length": 60,
+          "has_tool_calls": false,
+          "is_complete": false,
+          "ends_with": "eck what files are i"
+        },
+        {
+          "position": 70,
+          "length": 70,
+          "has_tool_calls": false,
+          "is_complete": false,
+          "ends_with": "iles are in the dire"
+        },
+        {
+          "position": 80,
+          "length": 80,
+          "has_tool_calls": false,
+          "is_complete": false,
+          "ends_with": "n the directory.\n\n<t"
+        },
+        {
+          "position": 90,
+          "length": 90,
+          "has_tool_calls": false,
+          "is_complete": false,
+          "ends_with": "ctory.\n\n<tool_call>\n"
+        },
+        {
+          "position": 100,
+          "length": 100,
+          "has_tool_calls": false,
+          "is_complete": false,
+          "ends_with": "ool_call>\n{\"function"
+        },
+        {
+          "position": 110,
+          "length": 110,
+          "has_tool_calls": false,
+          "is_complete": false,
+          "ends_with": "{\"function\": \"list_d"
+        },
+        {
+          "position": 120,
+          "length": 120,
+          "has_tool_calls": false,
+          "is_complete": false,
+          "ends_with": "\": \"list_directory\","
+        },
+        {
+          "position": 130,
+          "length": 130,
+          "has_tool_calls": false,
+          "is_complete": false,
+          "ends_with": "irectory\", \"paramete"
+        },
+        {
+          "position": 140,
+          "length": 140,
+          "has_tool_calls": false,
+          "is_complete": false,
+          "ends_with": " \"parameters\": {\"pat"
+        },
+        {
+          "position": 150,
+          "length": 150,
+          "has_tool_calls": false,
+          "is_complete": false,
+          "ends_with": "rs\": {\"path\": \"/home"
+        },
+        {
+          "position": 160,
+          "length": 160,
+          "has_tool_calls": false,
+          "is_complete": false,
+          "ends_with": "h\": \"/home/user/proj"
+        },
+        {
+          "position": 170,
+          "length": 170,
+          "has_tool_calls": false,
+          "is_complete": false,
+          "ends_with": "/user/project\"}}\n</t"
+        }
+      ],
+      "first_complete_at": null
+    }
+  }
+}

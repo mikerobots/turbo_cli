@@ -1,24 +1,99 @@
 """
-Terminal UI Module for AI Chat Applications
+Terminal UI Library
 
-A modular, extensible terminal UI system with clear API boundaries.
+A modular, component-based terminal UI library for building
+interactive command-line applications.
+
+Quick Start:
+    from libs.ui.api import create_ui, show_menu, SimpleUI
+
+    # Create a simple UI application
+    ui = SimpleUI("My App")
+
+    def app(controller):
+        controller.add_message("System", "Welcome!")
+        controller.on_input = lambda text: controller.add_message("User", text)
+
+    ui.run(app)
+
+For more control:
+    import curses
+    from libs.ui.api import UIBuilder
+
+    def main(stdscr):
+        ui = UIBuilder(stdscr) \\
+            .with_header("My App") \\
+            .with_footer("ESC to quit") \\
+            .with_message_list() \\
+            .with_input("> ") \\
+            .build()
+
+        ui.run()
+
+    curses.wrapper(main)
 """
 
-from .api import UIController, UIConfig, MessageType, StatusType, UIEventHandler
-from .core import TerminalUI
-from .components import TextBuffer, InputBox, SelectionMenu, AlertDialog
+# Import main API
+from .api import (
+    # Main classes
+    UIController,
+    UIBuilder,
+    SimpleUI,
+
+    # Factory functions
+    create_ui,
+    show_menu,
+    show_text,
+
+    # Components
+    Component,
+    TextDisplay,
+    InputField,
+    StatusBar,
+    SelectionDialog,
+    MessageList,
+    ProgressBar,
+    TabBar,
+    CheckboxList,
+    Spinner,
+    TodoList,
+    ToolCallDisplay,
+
+    # Utilities
+    Alignment,
+    Colors,
+    init_colors,
+)
+
+# Version info
+__version__ = "2.0.0"
+__author__ = "Terminal UI Library"
 
 __all__ = [
+    # Main API
     'UIController',
-    'UIConfig', 
-    'MessageType',
-    'StatusType',
-    'UIEventHandler',
-    'TerminalUI',
-    'TextBuffer',
-    'InputBox',
-    'SelectionMenu',
-    'AlertDialog'
-]
+    'UIBuilder',
+    'SimpleUI',
+    'create_ui',
+    'show_menu',
+    'show_text',
 
-__version__ = '1.0.0'
+    # Components
+    'Component',
+    'TextDisplay',
+    'InputField',
+    'StatusBar',
+    'SelectionDialog',
+    'MessageList',
+    'ProgressBar',
+    'TabBar',
+    'CheckboxList',
+    'Spinner',
+    'TodoList',
+    'ToolCallDisplay',
+
+    # Utilities
+    'Alignment',
+    'Colors',
+    'init_colors',
+]

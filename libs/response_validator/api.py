@@ -204,12 +204,38 @@ class ResponseValidator:
             # Only check that tool exists
             return result
 
-        # Validate parameters
-        param_errors = self._validate_parameters(tool, tool_call.parameters)
+        # Use ToolsManager's validate_tool_parameters which includes custom validators
+        is_valid, error_msg = self.tools_manager.validate_tool_parameters(
+            tool_call.function,
+            tool_call.parameters
+        )
 
-        if param_errors:
+        if not is_valid:
             result.is_valid = False
-            result.errors.extend(param_errors)
+            # Parse the error message to determine the type
+            if "cd" in error_msg.lower() and "blocked" in error_msg.lower():
+                error_type = ValidationType.CONSTRAINT_VIOLATION
+            elif "outside allowed directory" in error_msg.lower():
+                error_type = ValidationType.CONSTRAINT_VIOLATION
+            elif "missing required" in error_msg.lower():
+                error_type = ValidationType.MISSING_REQUIRED_PARAM
+            elif "type" in error_msg.lower():
+                error_type = ValidationType.INVALID_PARAM_TYPE
+            else:
+                error_type = ValidationType.INVALID_PARAM_VALUE
+
+            result.errors.append(ValidationError(
+                tool_name=tool_call.function,
+                error_type=error_type,
+                message=error_msg
+            ))
+        else:
+            # Do additional validation for NORMAL level
+            if self.level == ValidationLevel.NORMAL:
+                param_errors = self._validate_parameters(tool, tool_call.parameters)
+                if param_errors:
+                    result.is_valid = False
+                    result.errors.extend(param_errors)
 
         # Check for extra parameters in STRICT mode
         if self.level == ValidationLevel.STRICT:

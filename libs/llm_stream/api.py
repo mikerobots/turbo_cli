@@ -167,11 +167,13 @@ class LLMClient:
             self._update_status(ConnectionStatus.STREAMING, status_callback)
             start_time = time.time()
 
+            # Use tuple for (connection_timeout, read_timeout)
+            # Connection timeout: 30s, Read timeout: None (no timeout while streaming)
             response = self._session.post(
                 self.endpoint.url,
                 json=payload,
                 stream=True,
-                timeout=self.endpoint.timeout,
+                timeout=(30, None),
                 headers={"Accept": "text/event-stream"}
             )
             response.raise_for_status()

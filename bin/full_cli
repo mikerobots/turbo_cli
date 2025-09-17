@@ -1,0 +1,41 @@
+#!/home/mike/cli/venv/bin/python3
+"""
+Full CLI wrapper script - launches the full-featured AI assistant with UI.
+Uses the virtual environment's Python directly.
+
+Usage:
+    full_cli           - Run normally with curses UI
+    full_cli -e        - Exit on tool errors (useful for debugging)
+    full_cli --exit-on-error - Exit on tool errors
+    full_cli --debug   - Run in debug mode (no curses, errors to stdout)
+    full_cli -h        - Show help
+"""
+
+import sys
+import os
+from pathlib import Path
+
+# Add the CLI project directory to path (absolute path)
+cli_dir = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(cli_dir))
+
+# Just run the main module with all arguments
+# The argparse in full_cli.py will handle the flags
+if __name__ == "__main__":
+    # Import and run the app directly
+    from app.full_cli import main
+    import curses
+
+    # The app will handle argument parsing
+    try:
+        curses.wrapper(main)
+    except KeyboardInterrupt:
+        print("\n\nGoodbye!")
+        sys.exit(0)
+    except Exception as e:
+        print(f"Error: {e}", file=sys.stderr)
+        # Check if error log exists
+        error_log = "/tmp/full_cli_error.log"
+        if os.path.exists(error_log):
+            print(f"Detailed error log saved to: {error_log}", file=sys.stderr)
+        sys.exit(1)

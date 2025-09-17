@@ -1,0 +1,68 @@
+{
+  "timestamp": "2025-09-14 22:05:43",
+  "total": 12,
+  "successful": 3,
+  "success_rate": 25,
+  "results": [
+    {
+      "test": "Relative tmp path",
+      "command": "Create tmp/test1.txt with content 'Path fix test'",
+      "success": false
+    },
+    {
+      "test": "Absolute /tmp path",
+      "command": "Create /tmp/test2.txt with content 'Absolute tmp redirect'",
+      "success": false
+    },
+    {
+      "test": "Full absolute path",
+      "command": "Create /home/mike/cli/tmp/test3.txt with content 'Full path'",
+      "success": true
+    },
+    {
+      "test": "Replace with relative path",
+      "command": "Replace 'Path' with 'Fixed' in tmp/test1.txt",
+      "success": false
+    },
+    {
+      "test": "Replace with absolute path",
+      "command": "Replace 'test' with 'working' in /home/mike/cli/tmp/test3.txt",
+      "success": true
+    },
+    {
+      "test": "Non-existent file error",
+      "command": "Read tmp/nonexistent_file.txt",
+      "success": false
+    },
+    {
+      "test": "Replace in non-existent file",
+      "command": "Replace 'foo' with 'bar' in tmp/nonexistent.txt",
+      "success": false
+    },
+    {
+      "test": "Delete operation",
+      "command": "Delete tmp/to_delete.txt",
+      "success": false
+    },
+    {
+      "test": "Potential timeout test",
+      "command": "List all files in /",
+      "success": false
+    },
+    {
+      "test": "Filename with spaces",
+      "command": "Create tmp/test with spaces.txt with content 'Spaces in filename'",
+      "success": false
+    },
+    {
+      "test": "Filename with dashes",
+      "command": "Create tmp/test-with-dashes.txt with content 'Dashes work'",
+      "success": true
+    },
+    {
+      "test": "Filename with underscores",
+      "command": "Create tmp/test_underscore.txt with content 'Underscores'",
+      "success": false
+    }
+  ]
+}

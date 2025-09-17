@@ -1,0 +1,241 @@
+{
+  "timestamp": "2025-09-14 17:51:05",
+  "summary": {
+    "total": 20,
+    "passed": 20,
+    "partial": 0,
+    "failed": 0,
+    "errors": 0
+  },
+  "by_stage": {
+    "detection": 0,
+    "parsing": 0,
+    "validation": 0,
+    "execution": 0
+  },
+  "tests": [
+    {
+      "name": "simple_calculate",
+      "status": "\u2713 PASSED",
+      "duration": 0.00019216537475585938,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "calculate"
+      ]
+    },
+    {
+      "name": "read_file_basic",
+      "status": "\u2713 PASSED",
+      "duration": 2.3365020751953125e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "read_file"
+      ]
+    },
+    {
+      "name": "json_format_tool",
+      "status": "\u2713 PASSED",
+      "duration": 2.0742416381835938e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "save_memory"
+      ]
+    },
+    {
+      "name": "no_params_tool",
+      "status": "\u2713 PASSED",
+      "duration": 1.4066696166992188e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "list_directory"
+      ]
+    },
+    {
+      "name": "missing_closing_tag",
+      "status": "\u2713 PASSED",
+      "duration": 1.4781951904296875e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "calculate"
+      ]
+    },
+    {
+      "name": "missing_opening_tag",
+      "status": "\u2713 PASSED",
+      "duration": 1.52587890625e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "calculate"
+      ]
+    },
+    {
+      "name": "unclosed_function",
+      "status": "\u2713 PASSED",
+      "duration": 1.0728836059570312e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "read_file"
+      ]
+    },
+    {
+      "name": "single_quotes_json",
+      "status": "\u2713 PASSED",
+      "duration": 0.000186920166015625,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "calculate"
+      ]
+    },
+    {
+      "name": "incomplete_json",
+      "status": "\u2713 PASSED",
+      "duration": 6.794929504394531e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "save_memory"
+      ]
+    },
+    {
+      "name": "special_chars_in_params",
+      "status": "\u2713 PASSED",
+      "duration": 1.5020370483398438e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "calculate"
+      ]
+    },
+    {
+      "name": "multiline_param_value",
+      "status": "\u2713 PASSED",
+      "duration": 0.00010561943054199219,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "write_file"
+      ]
+    },
+    {
+      "name": "empty_param_value",
+      "status": "\u2713 PASSED",
+      "duration": 2.1219253540039062e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "write_file"
+      ]
+    },
+    {
+      "name": "numeric_params",
+      "status": "\u2713 PASSED",
+      "duration": 1.239776611328125e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "calculate"
+      ]
+    },
+    {
+      "name": "nested_json_params",
+      "status": "\u2713 PASSED",
+      "duration": 1.52587890625e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "save_memory"
+      ]
+    },
+    {
+      "name": "glob_pattern",
+      "status": "\u2713 PASSED",
+      "duration": 9.5367431640625e-06,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "glob"
+      ]
+    },
+    {
+      "name": "regex_search",
+      "status": "\u2713 PASSED",
+      "duration": 1.1444091796875e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "search_file_content"
+      ]
+    },
+    {
+      "name": "sequential_tools",
+      "status": "\u2713 PASSED",
+      "duration": 1.7404556274414062e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "calculate",
+        "save_memory"
+      ]
+    },
+    {
+      "name": "three_tools",
+      "status": "\u2713 PASSED",
+      "duration": 2.5272369384765625e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "read_file",
+        "calculate",
+        "write_file"
+      ]
+    },
+    {
+      "name": "text_before_and_after",
+      "status": "\u2713 PASSED",
+      "duration": 1.1920928955078125e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "calculate"
+      ]
+    },
+    {
+      "name": "explanation_with_tool",
+      "status": "\u2713 PASSED",
+      "duration": 1.2874603271484375e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "read_file"
+      ]
+    }
+  ]
+}

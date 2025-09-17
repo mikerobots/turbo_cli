@@ -348,13 +348,15 @@ class LLMClient:
         """Stream completion with SSE"""
         self._stop_streaming.clear()
         full_response = []
-        
+
         try:
+            # Use tuple for (connection_timeout, read_timeout)
+            # Connection timeout: 30s, Read timeout: None (no timeout while streaming)
             response = self.session.post(
                 url,
                 json=payload,
                 stream=True,
-                timeout=self.config.timeout
+                timeout=(30, None)
             )
             response.raise_for_status()
             
@@ -403,15 +405,17 @@ class LLMClient:
         """Stream chat completion with SSE"""
         self._stop_streaming.clear()
         full_response = []
-        
+
         self.logger.info(f"Starting streaming chat request to {url}")
-        
+
         try:
+            # Use tuple for (connection_timeout, read_timeout)
+            # Connection timeout: 30s, Read timeout: None (no timeout while streaming)
             response = self.session.post(
                 url,
                 json=payload,
                 stream=True,
-                timeout=self.config.timeout
+                timeout=(30, None)
             )
             response.raise_for_status()
             

@@ -1,0 +1,147 @@
+{
+  "timestamp": "2025-09-14 22:07:58",
+  "total_tests": 13,
+  "successful": 9,
+  "success_rate": 69,
+  "categories": {
+    "Baseline Operations": {
+      "success": 2,
+      "total": 3
+    },
+    "File Creation": {
+      "success": 1,
+      "total": 3
+    },
+    "Replace Operations": {
+      "success": 1,
+      "total": 2
+    },
+    "Error Handling": {
+      "success": 2,
+      "total": 2
+    },
+    "Complex Operations": {
+      "success": 3,
+      "total": 3
+    }
+  },
+  "detailed_results": [
+    {
+      "command": "List files in current directory",
+      "success": true,
+      "has_tool_call": true,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_sample": "\u001b[96m============================================================\u001b[0m\n\u001b[96m\ud83d\ude80 Partial Full CLI - Debug Version\u001b[0m\n\u001b[90mNo curses UI - Messages print sequentially\u001b[0m\n\u001b[90mType /help for commands, /exi"
+    },
+    {
+      "command": "Read config.json",
+      "success": true,
+      "has_tool_call": true,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_sample": "\u001b[96m============================================================\u001b[0m\n\u001b[96m\ud83d\ude80 Partial Full CLI - Debug Version\u001b[0m\n\u001b[90mNo curses UI - Messages print sequentially\u001b[0m\n\u001b[90mType /help for commands, /exi"
+    },
+    {
+      "command": "Run command: echo test",
+      "success": false,
+      "has_tool_call": false,
+      "executed": false,
+      "completed": false,
+      "has_error": false,
+      "output_sample": "\u001b[96m============================================================\u001b[0m\n\u001b[96m\ud83d\ude80 Partial Full CLI - Debug Version\u001b[0m\n\u001b[90mNo curses UI - Messages print sequentially\u001b[0m\n\u001b[90mType /help for commands, /exi"
+    },
+    {
+      "command": "Create a file at /home/mike/cli/tmp/absolute_test.txt with 'absolute path'",
+      "success": true,
+      "has_tool_call": true,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_sample": "\u001b[96m============================================================\u001b[0m\n\u001b[96m\ud83d\ude80 Partial Full CLI - Debug Version\u001b[0m\n\u001b[90mNo curses UI - Messages print sequentially\u001b[0m\n\u001b[90mType /help for commands, /exi"
+    },
+    {
+      "command": "Create file tmp/relative_test.txt containing 'relative path'",
+      "success": false,
+      "has_tool_call": true,
+      "executed": false,
+      "completed": false,
+      "has_error": false,
+      "output_sample": "\u001b[96m============================================================\u001b[0m\n\u001b[96m\ud83d\ude80 Partial Full CLI - Debug Version\u001b[0m\n\u001b[90mNo curses UI - Messages print sequentially\u001b[0m\n\u001b[90mType /help for commands, /exi"
+    },
+    {
+      "command": "Write 'test content' to tmp/write_test.txt",
+      "success": false,
+      "has_tool_call": true,
+      "executed": false,
+      "completed": false,
+      "has_error": false,
+      "output_sample": "\u001b[96m============================================================\u001b[0m\n\u001b[96m\ud83d\ude80 Partial Full CLI - Debug Version\u001b[0m\n\u001b[90mNo curses UI - Messages print sequentially\u001b[0m\n\u001b[90mType /help for commands, /exi"
+    },
+    {
+      "command": "Create /home/mike/cli/tmp/replace_test.txt with 'original content'",
+      "success": true,
+      "has_tool_call": true,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_sample": "\u001b[96m============================================================\u001b[0m\n\u001b[96m\ud83d\ude80 Partial Full CLI - Debug Version\u001b[0m\n\u001b[90mNo curses UI - Messages print sequentially\u001b[0m\n\u001b[90mType /help for commands, /exi"
+    },
+    {
+      "command": "Replace 'original' with 'modified' in /home/mike/cli/tmp/replace_test.txt",
+      "success": false,
+      "has_tool_call": true,
+      "executed": true,
+      "completed": true,
+      "has_error": true,
+      "output_sample": "\u001b[96m============================================================\u001b[0m\n\u001b[96m\ud83d\ude80 Partial Full CLI - Debug Version\u001b[0m\n\u001b[90mNo curses UI - Messages print sequentially\u001b[0m\n\u001b[90mType /help for commands, /exi"
+    },
+    {
+      "command": "Read file that doesn't exist: tmp/no_such_file.txt",
+      "success": true,
+      "has_tool_call": true,
+      "executed": true,
+      "completed": true,
+      "has_error": true,
+      "output_sample": "\u001b[96m============================================================\u001b[0m\n\u001b[96m\ud83d\ude80 Partial Full CLI - Debug Version\u001b[0m\n\u001b[90mNo curses UI - Messages print sequentially\u001b[0m\n\u001b[90mType /help for commands, /exi"
+    },
+    {
+      "command": "Replace text in non-existent file tmp/missing.txt",
+      "success": true,
+      "has_tool_call": true,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_sample": "\u001b[96m============================================================\u001b[0m\n\u001b[96m\ud83d\ude80 Partial Full CLI - Debug Version\u001b[0m\n\u001b[90mNo curses UI - Messages print sequentially\u001b[0m\n\u001b[90mType /help for commands, /exi"
+    },
+    {
+      "command": "Find all Python files in libs/tools",
+      "success": true,
+      "has_tool_call": true,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_sample": "\u001b[96m============================================================\u001b[0m\n\u001b[96m\ud83d\ude80 Partial Full CLI - Debug Version\u001b[0m\n\u001b[90mNo curses UI - Messages print sequentially\u001b[0m\n\u001b[90mType /help for commands, /exi"
+    },
+    {
+      "command": "Calculate 50 * 20 + 10",
+      "success": true,
+      "has_tool_call": true,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_sample": "\u001b[96m============================================================\u001b[0m\n\u001b[96m\ud83d\ude80 Partial Full CLI - Debug Version\u001b[0m\n\u001b[90mNo curses UI - Messages print sequentially\u001b[0m\n\u001b[90mType /help for commands, /exi"
+    },
+    {
+      "command": "Save memory: Testing is complete",
+      "success": true,
+      "has_tool_call": true,
+      "executed": true,
+      "completed": true,
+      "has_error": false,
+      "output_sample": "\u001b[96m============================================================\u001b[0m\n\u001b[96m\ud83d\ude80 Partial Full CLI - Debug Version\u001b[0m\n\u001b[90mNo curses UI - Messages print sequentially\u001b[0m\n\u001b[90mType /help for commands, /exi"
+    }
+  ]
+}

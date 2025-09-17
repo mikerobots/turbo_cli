@@ -1,0 +1,14 @@
+#!/bin/bash
+
+# Simple CLI wrapper script
+# Activates virtual environment and runs the CLI application
+
+# Get the directory of this script
+DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+PROJECT_ROOT="$(dirname "$DIR")"
+
+# Activate virtual environment
+source "$PROJECT_ROOT/venv/bin/activate"
+
+# Run the CLI application
+python3 "$PROJECT_ROOT/app/simple_cli.py" "$@"

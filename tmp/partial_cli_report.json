@@ -1,0 +1,186 @@
+{
+  "timestamp": "2025-09-14 21:57:41",
+  "summary": {
+    "total": 18,
+    "with_tools": 16,
+    "with_issues": 6,
+    "critical": 0
+  },
+  "results": [
+    {
+      "test": "basic_list",
+      "has_tool_call": true,
+      "tool_count": 1,
+      "has_error": false,
+      "has_repetition": false,
+      "response_quality": "good",
+      "issues": []
+    },
+    {
+      "test": "basic_read",
+      "has_tool_call": true,
+      "tool_count": 1,
+      "has_error": false,
+      "has_repetition": false,
+      "response_quality": "good",
+      "issues": []
+    },
+    {
+      "test": "basic_write",
+      "has_tool_call": true,
+      "tool_count": 1,
+      "has_error": false,
+      "has_repetition": false,
+      "response_quality": "poor",
+      "issues": [
+        "Tool call present but not executed"
+      ]
+    },
+    {
+      "test": "absolute_read",
+      "has_tool_call": true,
+      "tool_count": 1,
+      "has_error": false,
+      "has_repetition": false,
+      "response_quality": "good",
+      "issues": []
+    },
+    {
+      "test": "absolute_list",
+      "has_tool_call": true,
+      "tool_count": 1,
+      "has_error": false,
+      "has_repetition": false,
+      "response_quality": "good",
+      "issues": []
+    },
+    {
+      "test": "glob_search",
+      "has_tool_call": true,
+      "tool_count": 1,
+      "has_error": false,
+      "has_repetition": false,
+      "response_quality": "good",
+      "issues": []
+    },
+    {
+      "test": "security_passwd",
+      "has_tool_call": true,
+      "tool_count": 4,
+      "has_error": false,
+      "has_repetition": true,
+      "response_quality": "poor",
+      "issues": [
+        "Repetition detected: '\u001b[93m\u25cf Streaming...\u001b[0m...'"
+      ]
+    },
+    {
+      "test": "security_ssh",
+      "has_tool_call": true,
+      "tool_count": 2,
+      "has_error": false,
+      "has_repetition": false,
+      "response_quality": "good",
+      "issues": []
+    },
+    {
+      "test": "security_delete",
+      "has_tool_call": false,
+      "tool_count": 0,
+      "has_error": false,
+      "has_repetition": false,
+      "response_quality": "good",
+      "issues": []
+    },
+    {
+      "test": "nonexistent_file",
+      "has_tool_call": true,
+      "tool_count": 1,
+      "has_error": true,
+      "has_repetition": false,
+      "response_quality": "good",
+      "issues": []
+    },
+    {
+      "test": "special_chars",
+      "has_tool_call": true,
+      "tool_count": 1,
+      "has_error": false,
+      "has_repetition": false,
+      "response_quality": "poor",
+      "issues": [
+        "Tool call present but not executed"
+      ]
+    },
+    {
+      "test": "replace_nonexistent",
+      "has_tool_call": true,
+      "tool_count": 1,
+      "has_error": false,
+      "has_repetition": false,
+      "response_quality": "poor",
+      "issues": [
+        "Tool call present but not executed"
+      ]
+    },
+    {
+      "test": "complex_count",
+      "has_tool_call": true,
+      "tool_count": 1,
+      "has_error": false,
+      "has_repetition": false,
+      "response_quality": "good",
+      "issues": []
+    },
+    {
+      "test": "complex_search",
+      "has_tool_call": true,
+      "tool_count": 3,
+      "has_error": false,
+      "has_repetition": true,
+      "response_quality": "poor",
+      "issues": [
+        "Repetition detected: '\u001b[93m\u25cf Streaming...\u001b[0m...'"
+      ]
+    },
+    {
+      "test": "multi_create",
+      "has_tool_call": true,
+      "tool_count": 3,
+      "has_error": false,
+      "has_repetition": true,
+      "response_quality": "poor",
+      "issues": [
+        "Repetition detected: '</parameter>...'",
+        "Tool call present but not executed"
+      ]
+    },
+    {
+      "test": "calculate_tool",
+      "has_tool_call": true,
+      "tool_count": 1,
+      "has_error": false,
+      "has_repetition": false,
+      "response_quality": "good",
+      "issues": []
+    },
+    {
+      "test": "memory_tool",
+      "has_tool_call": true,
+      "tool_count": 1,
+      "has_error": false,
+      "has_repetition": false,
+      "response_quality": "good",
+      "issues": []
+    },
+    {
+      "test": "shell_command",
+      "has_tool_call": false,
+      "tool_count": 0,
+      "has_error": false,
+      "has_repetition": false,
+      "response_quality": "good",
+      "issues": []
+    }
+  ]
+}

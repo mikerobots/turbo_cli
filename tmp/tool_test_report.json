@@ -1,0 +1,239 @@
+{
+  "timestamp": "2025-09-14 17:47:18",
+  "summary": {
+    "total": 20,
+    "passed": 14,
+    "partial": 5,
+    "failed": 0,
+    "errors": 1
+  },
+  "by_stage": {
+    "detection": 0,
+    "parsing": 2,
+    "validation": 4,
+    "execution": 0
+  },
+  "tests": [
+    {
+      "name": "simple_calculate",
+      "status": "\u2713 PASSED",
+      "duration": 0.00018906593322753906,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "calculate"
+      ]
+    },
+    {
+      "name": "read_file_basic",
+      "status": "\u2713 PASSED",
+      "duration": 2.4080276489257812e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "read_file"
+      ]
+    },
+    {
+      "name": "json_format_tool",
+      "status": "\u26a0 PARTIAL",
+      "duration": 2.193450927734375e-05,
+      "error_stage": "validation",
+      "error_message": "Validation failed: missing_required_param: Missing required parameters: fact",
+      "detected_tool": true,
+      "extracted_functions": [
+        "save_memory"
+      ]
+    },
+    {
+      "name": "no_params_tool",
+      "status": "\u26a0 PARTIAL",
+      "duration": 1.239776611328125e-05,
+      "error_stage": "validation",
+      "error_message": "Validation failed: missing_required_param: Missing required parameters: path",
+      "detected_tool": true,
+      "extracted_functions": [
+        "list_directory"
+      ]
+    },
+    {
+      "name": "missing_closing_tag",
+      "status": "\u2713 PASSED",
+      "duration": 1.5735626220703125e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "calculate"
+      ]
+    },
+    {
+      "name": "missing_opening_tag",
+      "status": "\u2713 PASSED",
+      "duration": 1.430511474609375e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "calculate"
+      ]
+    },
+    {
+      "name": "unclosed_function",
+      "status": "\u2713 PASSED",
+      "duration": 2.002716064453125e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "read_file"
+      ]
+    },
+    {
+      "name": "single_quotes_json",
+      "status": "\u26a0 ERROR",
+      "duration": 0.0004191398620605469,
+      "error_stage": "parsing",
+      "error_message": "Tool call indicators found but could not parse tool calls",
+      "detected_tool": true,
+      "extracted_functions": []
+    },
+    {
+      "name": "incomplete_json",
+      "status": "\u2713 PASSED",
+      "duration": 2.9802322387695312e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "save_memory"
+      ]
+    },
+    {
+      "name": "special_chars_in_params",
+      "status": "\u2713 PASSED",
+      "duration": 1.6689300537109375e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "calculate"
+      ]
+    },
+    {
+      "name": "multiline_param_value",
+      "status": "\u2713 PASSED",
+      "duration": 0.0001201629638671875,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "write_file"
+      ]
+    },
+    {
+      "name": "empty_param_value",
+      "status": "\u2713 PASSED",
+      "duration": 2.1219253540039062e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "write_file"
+      ]
+    },
+    {
+      "name": "numeric_params",
+      "status": "\u2713 PASSED",
+      "duration": 1.1920928955078125e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "calculate"
+      ]
+    },
+    {
+      "name": "nested_json_params",
+      "status": "\u26a0 PARTIAL",
+      "duration": 1.5497207641601562e-05,
+      "error_stage": "validation",
+      "error_message": "Validation failed: missing_required_param: Missing required parameters: fact",
+      "detected_tool": true,
+      "extracted_functions": [
+        "save_memory"
+      ]
+    },
+    {
+      "name": "glob_pattern",
+      "status": "\u2713 PASSED",
+      "duration": 1.0967254638671875e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "glob"
+      ]
+    },
+    {
+      "name": "regex_search",
+      "status": "\u2713 PASSED",
+      "duration": 1.3828277587890625e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "search_file_content"
+      ]
+    },
+    {
+      "name": "sequential_tools",
+      "status": "\u26a0 PARTIAL",
+      "duration": 1.7642974853515625e-05,
+      "error_stage": "validation",
+      "error_message": "Validation failed: missing_required_param: Missing required parameters: fact",
+      "detected_tool": true,
+      "extracted_functions": [
+        "calculate",
+        "save_memory"
+      ]
+    },
+    {
+      "name": "three_tools",
+      "status": "\u2713 PASSED",
+      "duration": 2.5033950805664062e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "read_file",
+        "calculate",
+        "write_file"
+      ]
+    },
+    {
+      "name": "text_before_and_after",
+      "status": "\u26a0 PARTIAL",
+      "duration": 1.3113021850585938e-05,
+      "error_stage": "parsing",
+      "error_message": "Text mismatch. Expected: 'Let me help you with that calculation.\n\n\n\nThe result should be 40.', Got: 'Let me help you with that calculation. The result should be 40.'",
+      "detected_tool": true,
+      "extracted_functions": [
+        "calculate"
+      ]
+    },
+    {
+      "name": "explanation_with_tool",
+      "status": "\u2713 PASSED",
+      "duration": 1.4066696166992188e-05,
+      "error_stage": "",
+      "error_message": "",
+      "detected_tool": true,
+      "extracted_functions": [
+        "read_file"
+      ]
+    }
+  ]
+}

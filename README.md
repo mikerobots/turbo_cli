@@ -136,6 +136,21 @@ python3 bin/llm_chat_app.py
 ```
 Complete chat application with scrollable history and status indicators.
 
+### Full CLI (Advanced)
+```bash
+./bin/full_cli
+# or
+python3 app/full_cli.py
+```
+Advanced CLI with comprehensive features:
+- 192K context window with auto-compacting
+- TODO list extraction and visualization
+- Tool execution with minimal indicators
+- Commands: `/clear`, `/help`, `/todos`, `/context`, `/exit`
+- ESC key to interrupt streaming
+- Real-time token streaming display
+- Context usage monitoring
+
 ### Example Application
 ```bash
 python3 bin/example_chat.py
@@ -380,7 +395,11 @@ module/
 
 ## Troubleshooting
 
-### Connection Issues
+See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for detailed troubleshooting guide.
+
+### Quick Fixes
+
+#### Connection Issues
 ```bash
 # Check server is running
 curl http://localhost:8080/v1/models
@@ -389,13 +408,18 @@ curl http://localhost:8080/v1/models
 tail -f logs/llm_client.log
 ```
 
-### UI Problems
-- If terminal doesn't support curses, use `simple_llm_chat.py`
-- Set `TERM=xterm-256color` for color support
-- Ensure terminal size is adequate
+#### UI Not Displaying
+```bash
+# Run diagnostic
+source venv/bin/activate
+python3 tmp/diagnose_ui.py
 
-### Module Import Errors
-- Ensure virtual environment is activated
+# Test with simple CLI instead
+python3 app/simple_cli.py
+```
+
+#### Module Import Errors
+- Ensure virtual environment is activated: `source venv/bin/activate`
 - Install missing dependencies: `pip install -r requirements.txt`
 - Check Python version: `python3 --version` (requires 3.7+)
 
