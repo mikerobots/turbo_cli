@@ -79,6 +79,11 @@ class FullCLI:
         # Load user configuration
         self.config = load_config()
 
+        # Prompt mode management - MUST be before _initialize_core_components
+        prompt_config = self.config.get("prompt_modes", {})
+        self.prompt_modes = prompt_config.get("modes", {})
+        self.current_mode = prompt_config.get("default", "chat")
+
         # Initialize core components
         self._initialize_core_components()
 
@@ -88,11 +93,6 @@ class FullCLI:
         # State management
         self.streaming = False
         self.running = True
-
-        # Prompt mode management
-        prompt_config = self.config.get("prompt_modes", {})
-        self.prompt_modes = prompt_config.get("modes", {})
-        self.current_mode = prompt_config.get("default", "chat")
 
         # Spinner for animation
         self.spinner = SpinnerWidget(style=self.app_config.display.SPINNER_STYLE)
