@@ -61,6 +61,13 @@ Args:
     is_complete: Whether this is the final token
 """
 
+CompletionCallback = Callable[[str], None]
+"""
+Callback for handling complete response
+Args:
+    full_response: The complete assembled response text
+"""
+
 StatusCallback = Callable[[ConnectionStatus], None]
 """
 Callback for status updates
@@ -104,7 +111,8 @@ class LLMClient:
         self,
         data: Union[str, List[Dict[str, str]]],
         response_callback: ResponseCallback,
-        status_callback: Optional[StatusCallback] = None
+        status_callback: Optional[StatusCallback] = None,
+        completion_callback: Optional[CompletionCallback] = None
     ) -> None:
         """
         Send data to LLM and receive response via callbacks
@@ -113,6 +121,7 @@ class LLMClient:
             data: Message string or list of message dicts
             response_callback: Called for each token (token, is_complete)
             status_callback: Optional callback for status updates
+            completion_callback: Optional callback for complete response
 
         Example:
             >>> # Simple string message
@@ -131,7 +140,7 @@ class LLMClient:
         # Start in a thread to not block
         thread = threading.Thread(
             target=self._send_internal,
-            args=(data, response_callback, status_callback)
+            args=(data, response_callback, status_callback, completion_callback)
         )
         thread.daemon = True
         thread.start()
@@ -140,7 +149,8 @@ class LLMClient:
         self,
         data: Union[str, List[Dict[str, str]]],
         response_callback: ResponseCallback,
-        status_callback: Optional[StatusCallback]
+        status_callback: Optional[StatusCallback],
+        completion_callback: Optional[CompletionCallback]
     ) -> None:
         """Internal method to handle sending and streaming"""
         try:
@@ -210,15 +220,18 @@ class LLMClient:
                     self.logger.log_error(f"Failed to parse SSE data: {event.data}")
 
             # Complete response
+            full_response = "".join(tokens)
             self._current_response = LLMResponse(
-                content="".join(tokens),
+                content=full_response,
                 is_complete=True,
                 tokens_generated=len(tokens),
                 time_elapsed=time.time() - start_time
             )
 
-            # Send completion callback
-            response_callback("", True)
+            # Send completion callbacks
+            response_callback("", True)  # For backward compatibility
+            if completion_callback:
+                completion_callback(full_response)
             self._update_status(ConnectionStatus.COMPLETED, status_callback)
 
         except requests.exceptions.RequestException as e:
@@ -371,7 +384,8 @@ def stream(
     message: str,
     on_token: ResponseCallback,
     endpoint: Optional[LLMEndpoint] = None,
-    on_status: Optional[StatusCallback] = None
+    on_status: Optional[StatusCallback] = None,
+    on_complete: Optional[CompletionCallback] = None
 ) -> None:
     """
     Stream a response with callbacks
@@ -381,6 +395,7 @@ def stream(
         on_token: Callback for each token (token, is_complete)
         endpoint: Optional endpoint configuration
         on_status: Optional status callback
+        on_complete: Optional callback for complete response
 
     Example:
         >>> def print_token(token: str, done: bool):
@@ -391,7 +406,7 @@ def stream(
         >>> stream("Tell me a story", print_token)
     """
     client = LLMClient(endpoint)
-    client.send(message, on_token, on_status)
+    client.send(message, on_token, on_status, on_complete)
 
 
 def test(endpoint: Optional[LLMEndpoint] = None) -> bool:
@@ -431,5 +446,6 @@ __all__ = [
     'ConnectionStatus',
     'LLMResponse',
     'ResponseCallback',
+    'CompletionCallback',
     'StatusCallback'
 ]

@@ -17,14 +17,14 @@ class RepetitionFilter:
 
         Args:
             config: Configuration dictionary with options:
-                - max_consecutive_repeats: Maximum allowed consecutive character repeats (default: 50)
-                - max_phrase_repeats: Maximum times a phrase can repeat (default: 5)
-                - min_phrase_length: Minimum length for phrase detection (default: 10)
+                - max_consecutive_repeats: Maximum allowed consecutive character repeats (default: 100)
+                - max_phrase_repeats: Maximum times a phrase can repeat (default: 10)
+                - min_phrase_length: Minimum length for phrase detection (default: 20)
         """
         config = config or {}
-        self.max_consecutive_repeats = config.get('max_consecutive_repeats', 50)
-        self.max_phrase_repeats = config.get('max_phrase_repeats', 5)
-        self.min_phrase_length = config.get('min_phrase_length', 10)
+        self.max_consecutive_repeats = config.get('max_consecutive_repeats', 100)
+        self.max_phrase_repeats = config.get('max_phrase_repeats', 10)
+        self.min_phrase_length = config.get('min_phrase_length', 20)
 
     def check_repetition(self, text: str) -> Tuple[bool, Optional[str]]:
         """
@@ -36,53 +36,29 @@ class RepetitionFilter:
         Returns:
             Tuple of (has_repetition, description)
         """
-        # Check for consecutive character repetition
-        char_repeat_pattern = r'(.)\1{' + str(self.max_consecutive_repeats) + ',}'
-        char_match = re.search(char_repeat_pattern, text)
-        if char_match:
-            return True, f"Excessive character repetition detected: '{char_match.group(0)[:20]}...'"
-
-        # Check for repeated phrases
-        if len(text) >= self.min_phrase_length * 2:
-            # Look for repeated sequences
-            for length in range(self.min_phrase_length, min(100, len(text) // 2)):
-                for start in range(len(text) - length * 2):
-                    phrase = text[start:start + length]
-                    # Count occurrences of this phrase
-                    count = text.count(phrase)
-                    if count > self.max_phrase_repeats:
-                        # Check if it's actually repeating consecutively
-                        repeated_pattern = phrase * self.max_phrase_repeats
-                        if repeated_pattern in text:
-                            return True, f"Phrase repetition detected: '{phrase[:50]}...' repeated {count} times"
-
-        # Check for line repetition
+        # Only check for the same line repeated 50 times in a row
         lines = text.split('\n')
-        if len(lines) > 3:
-            # Check for repeated lines
-            line_counts = {}
-            for line in lines:
-                stripped = line.strip()
-                if len(stripped) > 5:  # Ignore very short lines
-                    line_counts[stripped] = line_counts.get(stripped, 0) + 1
 
-            for line, count in line_counts.items():
-                if count > self.max_phrase_repeats:
-                    return True, f"Line repetition detected: '{line[:50]}...' repeated {count} times"
+        if len(lines) < 50:
+            return False, None
 
-            # Check for repeated multi-line blocks
-            for block_size in range(2, min(10, len(lines) // 2)):
-                for i in range(len(lines) - block_size * 2):
-                    block = '\n'.join(lines[i:i + block_size])
-                    if len(block) > 20:  # Meaningful block size
-                        # Count occurrences
-                        count = 0
-                        for j in range(i, len(lines) - block_size + 1):
-                            test_block = '\n'.join(lines[j:j + block_size])
-                            if test_block == block:
-                                count += 1
-                        if count >= 3:  # Found 3+ repetitions of a block
-                            return True, f"Block repetition detected: {block_size} lines repeated {count} times"
+        # Check for consecutive repeated lines
+        for i in range(len(lines) - 49):
+            first_line = lines[i].strip()
+
+            # Skip empty lines
+            if not first_line:
+                continue
+
+            # Check if the next 49 lines are identical
+            all_same = True
+            for j in range(1, 50):
+                if lines[i + j].strip() != first_line:
+                    all_same = False
+                    break
+
+            if all_same:
+                return True, f"Line repeated 50 times: '{first_line[:100]}...'"
 
         return False, None
 

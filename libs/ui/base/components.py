@@ -119,10 +119,10 @@ class TextDisplay(Component):
             self.scroll_down()
             return True
         elif key == curses.KEY_PPAGE:  # Page Up
-            self.scroll_up(self.window.getmaxyx()[0] // 2)
+            self.scroll_up(2)  # Scroll up by 2 lines
             return True
         elif key == curses.KEY_NPAGE:  # Page Down
-            self.scroll_down(self.window.getmaxyx()[0] // 2)
+            self.scroll_down(2)  # Scroll down by 2 lines
             return True
         return False
 
@@ -266,6 +266,7 @@ class MultilineInputField(Component):
         self.cursor_line = 0  # Current line
         self.cursor_col = 0  # Current column position in line
         self.scroll_offset = 0  # Vertical scroll offset
+        self.h_scroll_offset = 0  # Horizontal scroll offset for long lines
         self.max_lines = max_lines  # Maximum visible lines
         self.history: List[str] = []
         self.history_pos = -1
@@ -292,6 +293,37 @@ class MultilineInputField(Component):
         self.cursor_col = 0
         self.scroll_offset = 0
 
+    def _wrap_current_line(self):
+        """Wrap the current line at word boundaries when it's too long."""
+        width = self.window.getmaxyx()[1]
+        prompt_len = len(self.prompt) if self.cursor_line == 0 else 0
+        max_width = width - prompt_len - 1
+
+        line = self.lines[self.cursor_line]
+        if len(line) <= max_width:
+            return
+
+        # Find a good break point (prefer space, otherwise break at max_width)
+        break_point = max_width
+        for i in range(max_width, max(0, max_width - 20), -1):
+            if i < len(line) and line[i] == ' ':
+                break_point = i + 1  # Keep space on current line
+                break
+
+        # Split the line
+        current_part = line[:break_point]
+        next_part = line[break_point:]
+
+        # Update current line and insert new line
+        self.lines[self.cursor_line] = current_part
+        self.lines.insert(self.cursor_line + 1, next_part)
+
+        # Adjust cursor position if needed
+        if self.cursor_col > break_point:
+            self.cursor_line += 1
+            self.cursor_col = self.cursor_col - break_point
+            self._update_scroll()
+
     def _update_scroll(self):
         """Update scroll offset to keep cursor visible."""
         height = self.window.getmaxyx()[0]
@@ -309,39 +341,75 @@ class MultilineInputField(Component):
         self.clear()
         height, width = self.window.getmaxyx()
 
+        # Update horizontal scroll for current line
+        if self.cursor_line < len(self.lines):
+            prompt_len = len(self.prompt) if self.cursor_line == 0 else 0
+            cursor_visual_pos = self.cursor_col + prompt_len
+
+            # Scroll right if cursor is beyond visible area
+            if cursor_visual_pos >= self.h_scroll_offset + width - 1:
+                self.h_scroll_offset = cursor_visual_pos - width + 2
+
+            # Scroll left if cursor is before visible area
+            if cursor_visual_pos < self.h_scroll_offset:
+                self.h_scroll_offset = cursor_visual_pos
+
         # Draw visible lines
-        for i in range(height):
-            line_idx = self.scroll_offset + i
-            if line_idx >= len(self.lines):
+        display_y = 0
+        for line_idx in range(self.scroll_offset, min(len(self.lines), self.scroll_offset + height)):
+            if display_y >= height:
                 break
 
-            # Add prompt to first visible line if it's the first line
+            # Add prompt to first line
             if line_idx == 0:
-                display_text = self.prompt + self.lines[line_idx]
+                full_text = self.prompt + self.lines[line_idx]
                 prompt_len = len(self.prompt)
             else:
-                display_text = self.lines[line_idx]
+                full_text = self.lines[line_idx]
                 prompt_len = 0
 
-            # Truncate if too long
-            if len(display_text) >= width:
-                display_text = display_text[:width-1]
+            # Apply horizontal scrolling only to the current line
+            if line_idx == self.cursor_line and self.h_scroll_offset > 0:
+                # Show horizontally scrolled content for current line
+                if self.h_scroll_offset > 0:
+                    # Add scroll indicator
+                    display_text = "←" + full_text[self.h_scroll_offset + 1:]
+                else:
+                    display_text = full_text[self.h_scroll_offset:]
+
+                if len(display_text) >= width:
+                    display_text = display_text[:width-2] + "→"
+            else:
+                # Normal display for non-current lines
+                display_text = full_text
+                if len(display_text) >= width:
+                    display_text = display_text[:width-2] + "→"
 
             try:
-                self.window.addstr(i, 0, display_text)
+                self.window.addstr(display_y, 0, display_text[:width])
             except curses.error:
                 pass
+
+            display_y += 1
 
         # Position cursor
         if self.cursor_line >= self.scroll_offset and self.cursor_line < self.scroll_offset + height:
             cursor_y = self.cursor_line - self.scroll_offset
-            cursor_x = self.cursor_col
-            if self.cursor_line == 0:
-                cursor_x += len(self.prompt)
 
-            if cursor_x < width and cursor_y < height:
+            # Calculate visual cursor position
+            prompt_len = len(self.prompt) if self.cursor_line == 0 else 0
+            cursor_visual_x = self.cursor_col + prompt_len - self.h_scroll_offset
+
+            # Adjust for scroll indicator
+            if self.h_scroll_offset > 0:
+                cursor_visual_x += 1  # Account for "←" indicator
+
+            # Ensure cursor stays in visible area
+            cursor_visual_x = max(0, min(cursor_visual_x, width - 1))
+
+            if cursor_visual_x < width and cursor_y < height:
                 try:
-                    self.window.move(cursor_y, cursor_x)
+                    self.window.move(cursor_y, cursor_visual_x)
                 except curses.error:
                     pass
 
@@ -352,6 +420,15 @@ class MultilineInputField(Component):
         line = self.lines[self.cursor_line]
         self.lines[self.cursor_line] = line[:self.cursor_col] + char + line[self.cursor_col:]
         self.cursor_col += 1
+
+        # Check if we need to wrap the line
+        width = self.window.getmaxyx()[1]
+        prompt_len = len(self.prompt) if self.cursor_line == 0 else 0
+        max_width = width - prompt_len - 1
+
+        if len(self.lines[self.cursor_line]) > max_width:
+            # Auto-wrap when line exceeds width
+            self._wrap_current_line()
 
     def _insert_text(self, text: str, is_paste: bool = False):
         """Insert text at cursor position, handling newlines.
@@ -421,6 +498,7 @@ class MultilineInputField(Component):
             elif self.cursor_line > 0:
                 self.cursor_line -= 1
                 self.cursor_col = len(self.lines[self.cursor_line])
+                self.h_scroll_offset = 0  # Reset horizontal scroll
                 self._update_scroll()
             return True
 
@@ -430,6 +508,7 @@ class MultilineInputField(Component):
             elif self.cursor_line < len(self.lines) - 1:
                 self.cursor_line += 1
                 self.cursor_col = 0
+                self.h_scroll_offset = 0  # Reset horizontal scroll
                 self._update_scroll()
             return True
 
@@ -437,6 +516,7 @@ class MultilineInputField(Component):
             if self.cursor_line > 0:
                 self.cursor_line -= 1
                 self.cursor_col = min(self.cursor_col, len(self.lines[self.cursor_line]))
+                self.h_scroll_offset = 0  # Reset horizontal scroll when changing lines
                 self._update_scroll()
             return True
 
@@ -444,6 +524,7 @@ class MultilineInputField(Component):
             if self.cursor_line < len(self.lines) - 1:
                 self.cursor_line += 1
                 self.cursor_col = min(self.cursor_col, len(self.lines[self.cursor_line]))
+                self.h_scroll_offset = 0  # Reset horizontal scroll when changing lines
                 self._update_scroll()
             return True
 
@@ -1095,11 +1176,11 @@ class TodoList(Component):
                 self.scroll_pos += 1
             return True
         elif key == curses.KEY_PPAGE:  # Page Up
-            self.scroll_pos = max(0, self.scroll_pos - display_height)
+            self.scroll_pos = max(0, self.scroll_pos - 2)  # Scroll up by 2 lines
             return True
         elif key == curses.KEY_NPAGE:  # Page Down
             max_scroll = max(0, len(self.todos) - display_height)
-            self.scroll_pos = min(max_scroll, self.scroll_pos + display_height)
+            self.scroll_pos = min(max_scroll, self.scroll_pos + 2)  # Scroll down by 2 lines
             return True
         return False
 
@@ -1331,6 +1412,26 @@ class MessageList(Component):
         # The +1 ensures we see the very last line
         self.scroll_pos = max(0, total_lines - height + 1)
 
+    def scroll_up(self, lines: int = 1):
+        """Scroll up by specified lines."""
+        self.scroll_pos = max(0, self.scroll_pos - lines)
+        self.auto_scroll = False  # Disable auto-scroll when user scrolls manually
+
+    def scroll_down(self, lines: int = 1):
+        """Scroll down by specified lines."""
+        height = self.window.getmaxyx()[0]
+        # Calculate total lines needed for all messages
+        total_lines = 0
+        for msg in self.messages:
+            total_lines += self._calculate_message_lines(msg['text'])
+
+        max_scroll = max(0, total_lines - height + 1)
+        self.scroll_pos = min(max_scroll, self.scroll_pos + lines)
+
+        # Re-enable auto-scroll if we're at the bottom
+        if self.scroll_pos >= max_scroll:
+            self.auto_scroll = True
+
     def _calculate_message_lines(self, text: str) -> int:
         """Calculate how many lines a message will take."""
         width = self.window.getmaxyx()[1]
@@ -1353,75 +1454,75 @@ class MessageList(Component):
         height, width = self.window.getmaxyx()
 
         y = 0
-        lines_skipped = 0
+        total_lines = 0
 
         for msg in self.messages:
             sender = msg['sender']
             text = msg['text']
             color = msg.get('color')
 
-            # Skip lines for scrolling
-            message_lines = self._calculate_message_lines(text)
-            if lines_skipped + message_lines <= self.scroll_pos:
-                lines_skipped += message_lines
-                continue
-
-            # Draw sender
-            if y < height:
-                try:
-                    if color is not None:
-                        self.window.attron(curses.color_pair(color) | curses.A_BOLD)
-                    self.window.addstr(y, 0, f"{sender}:")
-                    if color is not None:
-                        self.window.attroff(curses.color_pair(color) | curses.A_BOLD)
-                except curses.error:
+            # Check if we should skip the sender line
+            if total_lines < self.scroll_pos:
+                total_lines += 1
+                if total_lines <= self.scroll_pos:
+                    # Skip the sender line completely
                     pass
-                y += 1
-
-            # Draw message text
-            for line in text.split('\n'):
-                if y >= height:
-                    break
-                if len(line) > width - 2:
-                    # Wrap long lines
-                    for i in range(0, len(line), width - 2):
-                        if y >= height:
-                            break
+                else:
+                    # Draw sender line
+                    if y < height:
                         try:
-                            self.window.addstr(y, 2, line[i:i+width-2])
+                            if color is not None:
+                                self.window.attron(curses.color_pair(color) | curses.A_BOLD)
+                            self.window.addstr(y, 0, f"{sender}:")
+                            if color is not None:
+                                self.window.attroff(curses.color_pair(color) | curses.A_BOLD)
                         except curses.error:
                             pass
                         y += 1
-                else:
+            else:
+                # Draw sender line
+                if y < height:
                     try:
-                        self.window.addstr(y, 2, line)
+                        if color is not None:
+                            self.window.attron(curses.color_pair(color) | curses.A_BOLD)
+                        self.window.addstr(y, 0, f"{sender}:")
+                        if color is not None:
+                            self.window.attroff(curses.color_pair(color) | curses.A_BOLD)
                     except curses.error:
                         pass
                     y += 1
+
+            # Draw message text line by line
+            for line in text.split('\n'):
+                if len(line) > width - 2:
+                    # Handle wrapped lines
+                    for i in range(0, len(line), width - 2):
+                        if total_lines < self.scroll_pos:
+                            total_lines += 1
+                        else:
+                            if y >= height:
+                                break
+                            try:
+                                self.window.addstr(y, 2, line[i:i+width-2])
+                            except curses.error:
+                                pass
+                            y += 1
+                else:
+                    # Handle non-wrapped lines
+                    if total_lines < self.scroll_pos:
+                        total_lines += 1
+                    else:
+                        if y >= height:
+                            break
+                        try:
+                            self.window.addstr(y, 2, line)
+                        except curses.error:
+                            pass
+                        y += 1
 
             if y >= height:
                 break
 
         self.refresh()
 
-    def handle_key(self, key: int) -> bool:
-        """Handle scrolling keys."""
-        if key == curses.KEY_UP:
-            self.scroll_pos = max(0, self.scroll_pos - 1)
-            self.auto_scroll = False
-            return True
-        elif key == curses.KEY_DOWN:
-            self.scroll_pos += 1
-            return True
-        elif key == curses.KEY_PPAGE:  # Page Up
-            self.scroll_pos = max(0, self.scroll_pos - self.window.getmaxyx()[0])
-            self.auto_scroll = False
-            return True
-        elif key == curses.KEY_NPAGE:  # Page Down
-            self.scroll_pos += self.window.getmaxyx()[0]
-            return True
-        elif key == curses.KEY_END:
-            self.scroll_to_bottom()
-            self.auto_scroll = True
-            return True
-        return False
+    # Key handling removed - now handled directly in UIController

@@ -281,12 +281,37 @@ class UIController:
                 self.running = False
             return True
 
-        # Try input field first
-        if self.input and self.input.handle_key(key):
-            return True
+        # Handle scrolling keys directly here for message list
+        if self.messages:
+            if key == curses.KEY_UP:
+                self.messages.scroll_up(1)
+                self.messages.draw()
+                return True
+            elif key == curses.KEY_DOWN:
+                self.messages.scroll_down(1)
+                self.messages.draw()
+                return True
+            elif key == curses.KEY_PPAGE:  # Page Up
+                self.messages.scroll_up(1)
+                self.messages.draw()
+                return True
+            elif key == curses.KEY_NPAGE:  # Page Down
+                self.messages.scroll_down(1)
+                self.messages.draw()
+                return True
+            elif key == curses.KEY_HOME:
+                self.messages.scroll_pos = 0
+                self.messages.auto_scroll = False
+                self.messages.draw()
+                return True
+            elif key == curses.KEY_END:
+                self.messages.scroll_to_bottom()
+                self.messages.auto_scroll = True
+                self.messages.draw()
+                return True
 
-        # Then try message list
-        if self.messages and self.messages.handle_key(key):
+        # Try input field
+        if self.input and self.input.handle_key(key):
             return True
 
         return False

@@ -360,9 +360,9 @@ class TerminalUI:
         elif key >= 32 and key < 127:  # Printable characters
             self.input_box.insert_char(chr(key))
         elif key == curses.KEY_PPAGE:  # Page Up
-            self.text_buffer.scroll_up(5)
+            self.text_buffer.scroll_up(2)  # Scroll up by 2 lines
         elif key == curses.KEY_NPAGE:  # Page Down
-            self.text_buffer.scroll_down(5)
+            self.text_buffer.scroll_down(2)  # Scroll down by 2 lines
             
     def add_message(self, text: str, color: int = Colors.DEFAULT):
         """Add a message to the text buffer"""

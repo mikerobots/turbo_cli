@@ -107,5 +107,6 @@ The project now includes an `llm_server` configuration section for local LLM ser
 - Use the AppLogger for all logging needs
 - Message filters are loaded dynamically from `messaging/filters/`
 - **NEVER use mock mode servers or mock LLM responses unless explicitly approved by the user**
+- **NEVER run full_cli.py as you can't use cursor**
 
 SUPER IMPORTANT! After any major system changes update the main README.md file.

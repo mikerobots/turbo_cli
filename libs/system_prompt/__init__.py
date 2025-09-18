@@ -7,13 +7,21 @@ Provides system prompt compilation with tool integration for different LLM forma
 from .api import (
     SystemPromptManager,
     SystemPromptConfig,
-    compile_prompt
+    ContextBuilder,
+    StandardContext,
+    create_context,
+    compile_prompt,
+    compile_with_context,
 )
 
-__version__ = '1.0.0'
+__version__ = '1.1.0'
 
 __all__ = [
     'SystemPromptManager',
     'SystemPromptConfig',
-    'compile_prompt'
+    'ContextBuilder',
+    'StandardContext',
+    'create_context',
+    'compile_prompt',
+    'compile_with_context',
 ]

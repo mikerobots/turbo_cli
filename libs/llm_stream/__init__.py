@@ -17,6 +17,7 @@ from .api import (
     ConnectionStatus,
     LLMResponse,
     ResponseCallback,
+    CompletionCallback,
     StatusCallback
 )
 
@@ -51,6 +52,7 @@ __all__ = [
     'ConnectionStatus',
     'LLMResponse',
     'ResponseCallback',
+    'CompletionCallback',
     'StatusCallback',
 
     # Legacy compatibility

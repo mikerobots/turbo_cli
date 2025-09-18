@@ -65,6 +65,17 @@ from .api import (
     init_colors,
 )
 
+# Import widgets
+from .widgets import (
+    Spinner as SpinnerWidget,
+    StatusBuilder,
+    ContextDisplay,
+    WelcomeMessage,
+    ProgressIndicator,
+    SymbolSets,
+    FormatUtils,
+)
+
 # Version info
 __version__ = "2.0.0"
 __author__ = "Terminal UI Library"
@@ -91,6 +102,15 @@ __all__ = [
     'Spinner',
     'TodoList',
     'ToolCallDisplay',
+
+    # Widgets
+    'SpinnerWidget',
+    'StatusBuilder',
+    'ContextDisplay',
+    'WelcomeMessage',
+    'ProgressIndicator',
+    'SymbolSets',
+    'FormatUtils',
 
     # Utilities
     'Alignment',
