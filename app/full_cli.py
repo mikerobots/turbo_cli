@@ -219,8 +219,44 @@ class FullCLI:
 
             info("full_cli_fixed", f"Updated LLM params: temp={temperature}, tokens={max_tokens}")
 
+        # Apply seed prompts if configured and conversation is empty
+        seed_prompts = mode_info.get("seed_prompts", {})
+        if seed_prompts and len(self.conversation_manager.get_all_messages()) == 0:
+            self._apply_seed_prompts(seed_prompts)
+
         # Update header to show current mode
         self._update_header()
+
+    def _apply_seed_prompts(self, seed_prompts: dict):
+        """Apply seed prompts to initialize the conversation.
+
+        Args:
+            seed_prompts: Dictionary with optional 'user' and 'assistant' prompts
+        """
+        user_prompt = seed_prompts.get("user")
+        assistant_prompt = seed_prompts.get("assistant")
+
+        # Add seed user message if provided
+        if user_prompt:
+            info("full_cli_fixed", "Adding seed user prompt to conversation")
+            self.conversation_manager.add_user_message(user_prompt)
+
+            # Display in UI
+            if self.ui:
+                self.ui.add_message("You", user_prompt, "user")
+
+        # Add seed assistant message if provided
+        if assistant_prompt:
+            info("full_cli_fixed", "Adding seed assistant prompt to conversation")
+            self.conversation_manager.add_assistant_message(assistant_prompt)
+
+            # Display in UI
+            if self.ui:
+                self.ui.add_message("Assistant", assistant_prompt, "assistant")
+
+        # Update context usage after adding seed prompts
+        if user_prompt or assistant_prompt:
+            self.update_status_with_context()
 
     def _update_header(self):
         """Update the header with current mode information."""
@@ -751,6 +787,13 @@ Keep the summary brief but comprehensive. Format it as a single message."""
             self.ui.add_message("System", welcome, "success")
             self.ui.messages.scroll_to_bottom()
             self.draw_all()
+
+            # Apply seed prompts for the initial mode if configured
+            initial_mode_info = self.prompt_modes.get(self.current_mode, {})
+            seed_prompts = initial_mode_info.get("seed_prompts", {})
+            if seed_prompts and (seed_prompts.get("user") or seed_prompts.get("assistant")):
+                self._apply_seed_prompts(seed_prompts)
+                self.draw_all()
 
             # Initial draw
             self.draw_all()

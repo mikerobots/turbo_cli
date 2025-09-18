@@ -187,6 +187,9 @@ class ToolExecutionManager:
                 should_continue: True if processing should continue, False if should stop
                 had_tool_calls: True if response contained tool calls
         """
+        # Store the raw LLM response for logging if tool calls fail
+        self._last_llm_response = response_text
+
         try:
             info("tool_execution", "Starting response parsing...")
 
@@ -329,7 +332,12 @@ class ToolExecutionManager:
                         f"Parameters: {json.dumps(tool_args, indent=2) if tool_args else 'None'}")
         self._show_error(error_details)
 
+        # Log the failed tool call with the raw LLM response
         error("tool_execution", f"Tool execution failed: {tool_name}", error=error_msg)
+
+        # Log the complete LLM response that caused this failure for debugging
+        if hasattr(self, '_last_llm_response'):
+            error("failed_tool_calls", f"LLM response for failed tool '{tool_name}': {self._last_llm_response}")
 
         # Check if should exit
         if self.exit_on_error or self.session.get_exit_on_error():
@@ -358,6 +366,11 @@ class ToolExecutionManager:
             True if should retry, False if should stop
         """
         error("tool_execution", f"Malformed tool call detected: {e}")
+
+        # Log the raw LLM response that contained the malformed tool call
+        if hasattr(self, '_last_llm_response'):
+            error("failed_tool_calls", f"LLM response with malformed tool call: {self._last_llm_response}")
+
         self._show_warning(f"⚠️ Malformed tool call detected. Attempted fixes: {', '.join(e.attempted_fixes)}")
 
         if self.exit_on_error:
@@ -386,6 +399,10 @@ class ToolExecutionManager:
         """
         error_msg = self.error_formatter.format_errors(errors)
         self._show_error(f"❌ Tool validation failed:\n{error_msg}")
+
+        # Log the raw LLM response that failed validation
+        if hasattr(self, '_last_llm_response'):
+            error("failed_tool_calls", f"LLM response with validation errors: {self._last_llm_response}")
 
         if self.exit_on_error:
             error("tool_execution", "Exiting due to tool validation error")

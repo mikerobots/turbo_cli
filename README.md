@@ -257,14 +257,37 @@ Edit `config.json` to customize:
 - **`logging`** - Log levels and file locations
 - **`messaging`** - Message filters and system prompts
 
-### Prompt Profiles
+### Prompt Modes
+
+The CLI includes three specialized AI modes with customizable prompts:
+
+- **Coder** 💻 - Write clean, efficient, modular code (temp: 0.3)
+- **Code Reviewer** 🔍 - Review code for bugs, security, performance (temp: 0.2)
+- **Architect** 🏗️ - Design systems, create plans, focus on modularity (temp: 0.4)
+
+#### Seed Prompts
+
+Each mode can be configured with seed prompts that initialize conversations:
+
+```json
+"modes": {
+    "code_reviewer": {
+        "seed_prompts": {
+            "user": "Please review the following code:",
+            "assistant": "I'll review your code for bugs and best practices."
+        }
+    }
+}
+```
+
+Seed prompts are automatically added when:
+- Starting the app with a mode that has seed prompts configured
+- Switching to a new mode with an empty conversation
 
 System prompts are stored in `prompts/`:
-- `chat.md` - General conversation
-- `coding.md` - Software development
-- `research.md` - Research and analysis
-- `creative.md` - Creative writing
-- `technical.md` - Technical documentation
+- `coder.md` - Development-focused prompt
+- `code_reviewer.md` - Code review prompt
+- `architect.md` - System design prompt
 
 ## Built-in Tools
 
