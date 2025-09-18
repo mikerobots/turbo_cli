@@ -61,5 +61,50 @@
         "quit": "Ctrl+C",
         "scroll_up": "PageUp",
         "scroll_down": "PageDown"
+    },
+    "prompt_modes": {
+        "default": "chat",
+        "modes": {
+            "chat": {
+                "name": "Chat",
+                "description": "General conversation mode",
+                "prompt_file": "prompts/chat.md",
+                "icon": "💬",
+                "temperature": 0.7,
+                "max_tokens": 2000
+            },
+            "coding": {
+                "name": "Coding",
+                "description": "Software development and programming",
+                "prompt_file": "prompts/coding.md",
+                "icon": "🔧",
+                "temperature": 0.5,
+                "max_tokens": 4000
+            },
+            "research": {
+                "name": "Research",
+                "description": "Research and analysis mode",
+                "prompt_file": "prompts/research.md",
+                "icon": "🔍",
+                "temperature": 0.3,
+                "max_tokens": 3000
+            },
+            "creative": {
+                "name": "Creative",
+                "description": "Creative writing and brainstorming",
+                "prompt_file": "prompts/creative.md",
+                "icon": "🎨",
+                "temperature": 0.9,
+                "max_tokens": 2500
+            },
+            "technical": {
+                "name": "Technical",
+                "description": "Technical documentation and explanations",
+                "prompt_file": "prompts/technical.md",
+                "icon": "📚",
+                "temperature": 0.4,
+                "max_tokens": 3000
+            }
+        }
     }
 }

@@ -89,6 +89,11 @@ class FullCLI:
         self.streaming = False
         self.running = True
 
+        # Prompt mode management
+        prompt_config = self.config.get("prompt_modes", {})
+        self.prompt_modes = prompt_config.get("modes", {})
+        self.current_mode = prompt_config.get("default", "chat")
+
         # Spinner for animation
         self.spinner = SpinnerWidget(style=self.app_config.display.SPINNER_STYLE)
 
@@ -142,7 +147,7 @@ class FullCLI:
         self.available_tools = self.tools_manager.list_tools()
         info("full_cli_fixed", f"Loaded {len(self.available_tools)} tools")
 
-        # Compile system prompt
+        # Compile system prompt with current mode
         self.system_prompt = self._compile_system_prompt()
 
     def _initialize_llm_endpoint(self):
@@ -194,6 +199,43 @@ class FullCLI:
         # Set exit on error flag
         self.tool_manager.set_exit_on_error(self.exit_on_tool_error)
 
+    def _recompile_prompt_for_mode(self, new_mode: str, mode_info: dict):
+        """Recompile system prompt for a new mode and update LLM parameters."""
+        info("full_cli_fixed", f"Switching to {new_mode} mode")
+
+        # Update current mode
+        self.current_mode = new_mode
+
+        # Recompile system prompt
+        self.system_prompt = self._compile_system_prompt(new_mode)
+
+        # Update LLM endpoint parameters
+        if self.llm_endpoint:
+            temperature = mode_info.get("temperature", 0.7)
+            max_tokens = mode_info.get("max_tokens", 2000)
+
+            self.llm_endpoint.temperature = temperature
+            self.llm_endpoint.max_tokens = max_tokens
+
+            info("full_cli_fixed", f"Updated LLM params: temp={temperature}, tokens={max_tokens}")
+
+        # Update header to show current mode
+        self._update_header()
+
+    def _update_header(self):
+        """Update the header with current mode information."""
+        if self.ui and self.ui.header:
+            current_date = datetime.now().strftime("%Y-%m-%d")
+            working_dir = os.getcwd()
+
+            # Get mode icon and name
+            mode_info = self.prompt_modes.get(self.current_mode, {})
+            icon = mode_info.get("icon", "")
+            name = mode_info.get("name", self.current_mode.title())
+
+            header_text = f"{self.app_config.APP_NAME} | {icon} {name} | {current_date} | {working_dir}"
+            self.ui.set_header(header_text)
+
     def _run_event_loop(self):
         """Run the asyncio event loop in a separate thread."""
         asyncio.set_event_loop(self.loop)
@@ -210,6 +252,10 @@ class FullCLI:
             tools_manager=self.tools_manager,
             llm_endpoint=self.llm_endpoint
         )
+
+        # Store app instance and current mode in context
+        self.command_context.set_app_state("app_instance", self)
+        self.command_context.set_app_state("current_prompt_mode", self.current_mode)
 
         # Set up callbacks
         self.command_context.on_message = self._add_message_with_scroll
@@ -234,8 +280,13 @@ class FullCLI:
             current_date = datetime.now().strftime("%Y-%m-%d")
             working_dir = os.getcwd()
 
+            # Get mode icon and name
+            mode_info = self.prompt_modes.get(self.current_mode, {})
+            icon = mode_info.get("icon", "")
+            name = mode_info.get("name", self.current_mode.title())
+
             # Build UI with components
-            header_text = f"{self.app_config.APP_NAME} | {current_date} | {working_dir}"
+            header_text = f"{self.app_config.APP_NAME} | {icon} {name} | {current_date} | {working_dir}"
 
             self.ui = UIBuilder(self.stdscr) \
                 .with_header(header_text) \
@@ -261,16 +312,30 @@ class FullCLI:
             error("full_cli_fixed", f"Failed to setup UI: {e}")
             raise
 
-    def _compile_system_prompt(self) -> str:
+    def _compile_system_prompt(self, mode_override: str = None) -> str:
         """Compile system prompt with tool definitions and context information."""
-        prompt_file = Path(__file__).parent.parent / "prompts" / "system_prompt.md"
+        # Use override mode or current mode
+        mode = mode_override or self.current_mode
+
+        # Get mode configuration
+        mode_info = self.prompt_modes.get(mode, {})
+        prompt_file_path = mode_info.get("prompt_file", "prompts/system_prompt.md")
+
+        # Build full path
+        prompt_file = Path(__file__).parent.parent / prompt_file_path
 
         # Read base prompt if it exists
         if prompt_file.exists():
             with open(prompt_file, 'r') as f:
                 base_prompt = f.read()
         else:
-            base_prompt = "You are a helpful AI assistant. Be brief and direct."
+            # Fallback to default prompt
+            default_file = Path(__file__).parent.parent / "prompts" / "system_prompt.md"
+            if default_file.exists():
+                with open(default_file, 'r') as f:
+                    base_prompt = f.read()
+            else:
+                base_prompt = "You are a helpful AI assistant. Be brief and direct."
 
         # Compile with context
         compiled = compile_with_context(
@@ -621,21 +686,34 @@ Keep the summary brief but comprehensive. Format it as a single message."""
                         if self.exit_on_tool_error
                         else f"{SymbolSets.SUCCESS} Normal mode")
 
+            # Get current prompt mode info
+            current_mode_info = self.prompt_modes.get(self.current_mode, {})
+            mode_icon = current_mode_info.get("icon", "")
+            mode_name = current_mode_info.get("name", self.current_mode.title())
+            mode_desc = current_mode_info.get("description", "")
+
             # Use WelcomeMessage widget
             welcome_builder = WelcomeMessage(self.app_config.APP_NAME)
             welcome_builder.add_info(f"{SymbolSets.CALENDAR} Date", current_date)
             welcome_builder.add_info(f"{SymbolSets.FOLDER} Working Directory", working_dir)
             welcome_builder.add_info(f"{SymbolSets.SETTINGS} Mode", mode_info)
+            welcome_builder.add_info(f"🎭 Prompt Mode", f"{mode_icon} {mode_name} - {mode_desc}")
             welcome_builder.add_separator()
-            welcome_builder.add_section("✨ New Features", [
-                "Refactored architecture with modular components",
-                "Improved streaming handler with callbacks",
-                "Centralized configuration management",
-                "Enhanced tool execution manager"
-            ])
-            welcome_builder.add_section("", [
-                "Type /help for available commands",
-                "Press ESC to interrupt streaming responses"
+
+            # Show available prompt modes
+            if self.prompt_modes:
+                mode_list = []
+                for mode_id, mode_data in self.prompt_modes.items():
+                    icon = mode_data.get("icon", "")
+                    name = mode_data.get("name", mode_id.title())
+                    mode_list.append(f"{icon} {name} (/mode {mode_id})")
+                welcome_builder.add_section("🎭 Available Modes", mode_list)
+
+            welcome_builder.add_section("📋 Commands", [
+                "/help - Show all available commands",
+                "/mode - Switch prompt modes",
+                "/clear - Clear conversation history",
+                "ESC - Interrupt streaming responses"
             ])
 
             welcome = welcome_builder.build()
