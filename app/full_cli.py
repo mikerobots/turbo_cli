@@ -489,6 +489,37 @@ class FullCLI:
     async def _stream_and_process_response(self, messages: List[Dict[str, Any]]):
         """Stream response and process with tools using clean architecture."""
 
+        # Log the complete JSON structure being sent to LLM
+        import json
+        from datetime import datetime
+
+        llm_payload = {
+            "timestamp": datetime.now().isoformat(),
+            "mode": self.current_mode,
+            "model": self.llm_endpoint.model if hasattr(self.llm_endpoint, 'model') else "unknown",
+            "temperature": self.llm_endpoint.temperature,
+            "max_tokens": self.llm_endpoint.max_tokens,
+            "message_count": len(messages),
+            "system_prompt_length": len(messages[0]['content']) if messages else 0,
+            "messages": messages
+        }
+
+        # Save to a dedicated log file
+        log_file = Path(__file__).parent.parent / "logs" / "llm_prompts.json"
+        log_file.parent.mkdir(exist_ok=True)
+
+        with open(log_file, 'w') as f:
+            json.dump(llm_payload, f, indent=2, ensure_ascii=False)
+
+        info("full_cli_fixed", f"LLM prompt logged to logs/llm_prompts.json (mode: {self.current_mode}, {len(messages)} messages)")
+
+        # Also save just the system prompt for easy inspection
+        system_prompt_file = Path(__file__).parent.parent / "logs" / f"system_prompt_{self.current_mode}.txt"
+        if messages and messages[0].get('role') == 'system':
+            with open(system_prompt_file, 'w') as f:
+                f.write(messages[0]['content'])
+            debug("full_cli_fixed", f"System prompt saved to logs/system_prompt_{self.current_mode}.txt")
+
         # Update streaming state
         self.set_streaming(True)
 
