@@ -212,7 +212,9 @@ class ToolExecutionManager:
             # Even malformed tool calls should be recorded as assistant messages
             self.conversation.add_assistant_message(response_text)
             should_continue = await self._handle_malformed_tool_call(e)
-            return (should_continue, False)  # Malformed calls don't count as successful tool calls
+            # Return True for had_tool_calls to trigger retry when should_continue is True
+            # This ensures the LLM gets another chance to fix the malformed call
+            return (should_continue, should_continue)
 
         except Exception as e:
             # Log full exception
