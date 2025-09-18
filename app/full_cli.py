@@ -249,7 +249,7 @@ class FullCLI:
 
             # Set callbacks
             self.ui.on_input = self.handle_user_input
-            self.ui.on_command = self.handle_command
+            self.ui.on_command = self.handle_user_input  # Route commands through same handler
             self.ui.on_escape = self.handle_escape
             self.ui.on_quit = lambda: False  # Return False to keep running
 
